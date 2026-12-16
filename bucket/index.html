@@ -247,7 +247,8 @@ select{font:inherit;font-size:.85rem;font-weight:700;padding:11px 6px;border:2px
 'use strict';
 
 /* ================= データ ================= */
-const MAX=30, TOPN=10, PLANN=3;
+/* MIN は課題の最低数。欄は最初にこの数を出し、ADD 個ずつ LIMIT まで増やせる */
+const MIN=30, LIMIT=100, ADD=10, TOPN=10, PLANN=3;
 /* [キー, 名前, 色, 1位がこの分類のときに出すキャラクター] */
 const CATS=[
  ['travel','旅・場所','#2f8fb5','PCIN'],
@@ -570,7 +571,9 @@ const keyOf=n=>normName(n).toLowerCase();
 const user=()=>curKey&&DB.users[curKey]||null;
 
 /* ================= 順位の計算 ================= */
-const blankItems=()=>Array.from({length:MAX},()=>({t:'',c:'',imp:0,w:0,why:'',step:'',due:''}));
+const blankItem=()=>({t:'',c:'',imp:0,w:0,why:'',step:'',due:''});
+const blankItems=n=>Array.from({length:n||MIN},blankItem);
+const countShort=n=>n<MIN?n+' / '+MIN+' 個':n+' 個';
 const has=x=>!!x.t.trim();
 const filled=u=>u.items.map((x,i)=>i).filter(i=>has(u.items[i]));
 /* 大切さが高い順。同じなら、時期が近い順。それも同じなら、書いた順 */
@@ -644,7 +647,7 @@ function loginHtml(){
   return `<div class="lhero"><div class="inner">
    <div class="brand light">${dots}<span>マイシナ</span></div>
    <h1>死ぬまでにしたいこと30</h1>
-   <p class="ltag">30個書き出して、大切な順を自分で決めるシート</p>
+   <p class="ltag">30個以上書き出して、大切な順を自分で決めるシート</p>
    <div class="cast">${['RCIN','PCIN','ESFJ','INFP'].map(c=>charaSvg(c)).join('')}</div>
   </div></div>
   <div class="shell up">
@@ -667,7 +670,7 @@ function loginHtml(){
     <p class="note">前に使った名前を入れると、その続きから開きます。</p>
   </form>
   <ol class="steps">
-    <li><b>1</b><div><strong>したいことを書き出す</strong><span>目標は30個。あとから足しても大丈夫です</span></div></li>
+    <li><b>1</b><div><strong>したいことを書き出す</strong><span>最低30個。もっと書きたいときは欄を増やせます</span></div></li>
     <li><b>2</b><div><strong>大切さと時期を選んで、順位を決める</strong><span>自動で並んだあと、自分の手で入れ替えられます</span></div></li>
     <li><b>3</b><div><strong>上位3つの最初の一歩を決めて、残す</strong><span>${NODL?'画像や文章にして保存できます':'画像・HTML・テキストで保存できます'}</span></div></li>
   </ol>
@@ -695,15 +698,17 @@ function page(u,body){
   ${sharing(u)?`<div class="syncrow noprint">${syncChip(u)}<button class="btn ghost" data-act="sync-now">いま送る</button></div>`:''}
   </div>`;
 }
-const countText=n=>n>=MAX?'30個、書けました':n+' / '+MAX+' 個（あと '+(MAX-n)+' 個）';
+const countText=n=>n<MIN?n+' / '+MIN+' 個（あと '+(MIN-n)+' 個）':n===MIN?MIN+'個、書けました。もっと書けます':n+'個、書けました（最低の'+MIN+'個を超えています）';
+const barWidth=n=>Math.min(100,n/MIN*100)+'%';
 function writeHtml(u){
   const n=filled(u).length;
   const ex=['例：オーロラをこの目で見る','例：両親と旅行に行く','例：自分の本を1冊つくる'];
   return page(u,`<section class="card"><h2 class="h2">① 死ぬまでにしたいことを書く</h2>
    <p class="small">大きいことも小さいことも、そのまま書いてください。できるかどうかは、今は考えなくて大丈夫です。分類は選ばなくてもかまいません。</p>
-   <div class="qprog"><div class="qfill" id="wfill" style="width:${n/MAX*100}%"></div></div><div class="progtxt" id="wcnt">${countText(n)}</div>
+   <div class="qprog"><div class="qfill" id="wfill" style="width:${barWidth(n)}"></div></div><div class="progtxt" id="wcnt">${countText(n)}</div>
    <details style="margin:10px 0"><summary>思いつかないとき</summary>${HINTS.map(h=>`<div class="hint"><b>${esc(h[0])}</b>${esc(h[1])}</div>`).join('')}</details>
    ${u.items.map((x,i)=>`<div class="wrow"><span class="num">${i+1}</span><input type="text" data-t="${i}" maxlength="80" enterkeyhint="next" aria-label="${i+1}個目のしたいこと" placeholder="${ex[i]||''}" value="${esc(x.t)}"><select data-c="${i}" aria-label="${i+1}個目の分類"><option value="">分類（任意）</option>${CATS.map(c=>`<option value="${c[0]}" ${x.c===c[0]?'selected':''}>${esc(c[1])}</option>`).join('')}</select></div>`).join('')}
+   ${u.items.length<LIMIT?`<button type="button" class="btn block" data-act="add-rows">＋ 欄を${Math.min(ADD,LIMIT-u.items.length)}個増やす</button>`:`<p class="note">欄は${LIMIT}個までです。</p>`}
    </section>
    <button class="btn primary block" data-act="go" data-v="rate">次へ：大切さと時期を選ぶ →</button>
    <p class="note">入力は自動で保存されます。何個か書いたら先に進んで、あとで足すこともできます。</p>`);
@@ -754,7 +759,7 @@ function resultBody(u,editable){
      <p class="eyebrow" style="text-align:center;margin:0">わたしの1位</p>
      <h1 class="onetext">${esc(first.t)}</h1>
      <div class="stage">${charaSvg(heroChara(first),'1位の分類にちなんだキャラクター')}</div>
-     <p class="herometa">書いた数 ${o.length} / ${MAX}　今の順番です。いつ変わってもかまいません。</p>
+     <p class="herometa">書いた数 ${countShort(o.length)}　今の順番です。いつ変わってもかまいません。</p>
    </div></section>
    <section class="card"><h2 class="h2">上位3つの計画</h2>${editable?'<p class="small">書ける所だけで大丈夫です。最初の一歩は、今週できるくらい小さくすると始めやすくなります。</p>':''}
    ${o.slice(0,PLANN).map((s,r)=>{const x=u.items[s];return `<div class="plan"><div class="rhead"><span class="num">${r+1}</span><b>${esc(x.t)}</b></div><p class="small">${esc(tags(x))}</p>
@@ -796,7 +801,7 @@ function htmlDoc(u){
   return `<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(u.name)} さんの死ぬまでにしたいこと30</title><style>${document.getElementById('css').textContent}</style></head><body class="static"><div class="shell">${resultBody(u,false)}</div></body></html>`;
 }
 function textDoc(u){
-  const o=orderOf(u), L=['マイシナ 死ぬまでにしたいこと30','名前：'+u.name,'日付：'+today().str,'書いた数：'+o.length+' / '+MAX,''];
+  const o=orderOf(u), L=['マイシナ 死ぬまでにしたいこと30','名前：'+u.name,'日付：'+today().str,'書いた数：'+countShort(o.length),''];
   o.forEach((s,r)=>{
     const x=u.items[s];
     L.push((r+1)+'位　'+x.t.trim()+'（'+tags(x)+'）');
@@ -810,6 +815,8 @@ function textDoc(u){
 }
 
 /* ================= 画像（PNG） ================= */
+/* iPhoneなどは大きすぎる画像を作れないので、超える分は縮小する */
+const IMG_MAX_AREA=16000000;
 function makeImage(u){
   const W=1080,P=40,X=P+36,CW=W-2*X;
   const FB='"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif';
@@ -884,8 +891,9 @@ function makeImage(u){
   }
   const sc=document.createElement('canvas');sc.width=W;sc.height=10;
   const total=Math.ceil(layout(sc.getContext('2d'),false));
-  const cv=document.createElement('canvas');cv.width=W;cv.height=total;
-  const ctx=cv.getContext('2d');
+  const cv=document.createElement('canvas'), s=Math.min(1,Math.sqrt(IMG_MAX_AREA/(W*total)));
+  cv.width=Math.floor(W*s);cv.height=Math.floor(total*s);
+  const ctx=cv.getContext('2d');ctx.scale(s,s);
   ctx.fillStyle='#f3f1fa';ctx.fillRect(0,0,W,total);
   layout(ctx,true);
   return cv;
@@ -1008,8 +1016,8 @@ function importData(raw){
     const run=()=>{
       const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
       const lv=v=>(v===1||v===2||v===3)?v:0;
-      const items=blankItems().map((b,i)=>{const s=d.user.items[i]||{};return {t:str(s.t,80),c:catOf(s.c)?s.c:'',imp:lv(s.imp),w:lv(s.w),why:str(s.why,300),step:str(s.step,300),due:str(s.due,300)};});
-      const rank=Array.isArray(d.user.rank)?d.user.rank.filter((v,i,a)=>Number.isInteger(v)&&v>=0&&v<MAX&&a.indexOf(v)===i):null;
+      const items=blankItems(Math.max(MIN,Math.min(LIMIT,d.user.items.length))).map((b,i)=>{const s=d.user.items[i]||{};return {t:str(s.t,80),c:catOf(s.c)?s.c:'',imp:lv(s.imp),w:lv(s.w),why:str(s.why,300),step:str(s.step,300),due:str(s.due,300)};});
+      const rank=Array.isArray(d.user.rank)?d.user.rank.filter((v,i,a)=>Number.isInteger(v)&&v>=0&&v<items.length&&a.indexOf(v)===i):null;
       DB.users[k]={name:name,items:items,rank:rank,created:Date.now(),updated:Date.now()};
       if(typeof d.user.uid==='string'&&UID_RE.test(d.user.uid))DB.users[k].uid=d.user.uid;
       saveDB();toast('「'+name+'」さんのデータを読み込みました。名前を入れて始めてください');
@@ -1030,7 +1038,7 @@ $app.addEventListener('input',e=>{
     u.items[+t.dataset.t].t=t.value;touch();
     const n=filled(u).length;
     document.getElementById('wcnt').textContent=countText(n);
-    document.getElementById('wfill').style.width=(n/MAX*100)+'%';
+    document.getElementById('wfill').style.width=barWidth(n);
   }else if(t.dataset.p){u.items[+t.dataset.i][t.dataset.p]=t.value;touch();}
 });
 /* Enterで次の欄へ（日本語の変換を確定するEnterは除く） */
@@ -1057,6 +1065,12 @@ $app.addEventListener('click',e=>{
   if(act==='import-paste'){importData((document.getElementById('imptxt')||{}).value||'');return;}
   if(!u)return;
   if(act==='go')go(b.dataset.v);
+  else if(act==='add-rows'){
+    const from=u.items.length;
+    while(u.items.length<Math.min(LIMIT,from+ADD))u.items.push(blankItem());
+    saveDB();render(true);
+    const added=$app.querySelector('input[data-t="'+from+'"]');if(added)added.focus();
+  }
   else if(act==='pick'){
     u.items[+b.dataset.i][b.dataset.k]=+b.dataset.v;touch();
     b.parentNode.querySelectorAll('button').forEach(z=>{z.classList.toggle('sel',z===b);z.setAttribute('aria-pressed',String(z===b));});
