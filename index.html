@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>マイシナ 価値観・倫理観シート</title>
+<meta name="claude:search" content="50問の2択に答えて、自分の価値観・倫理観の傾向を4文字のタイプとして見る日本語のワークシート。名前を入れて始め、質問に答え、結果を画面で確かめて文章として残せる。MBTI風の簡易タイプも並んで出る。性格タイプ診断サイトに近い、軸ごとに色分けされたカラフルな見た目。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style id="css">
+:root{
+ /* 配色の考え方：薄いラベンダー地に白いカード。8つの軸にそれぞれ固有の色を割り当て、文字タイルとメーターを軸の色で塗り分ける */
+ --ink:#2a2640;--mute:#6b6784;--bg:#f3f1fa;--card:#ffffff;--line:#e4e0f0;--brand:#4b3fa0;--brand2:#7a5af0;--tint:#ece8fa;
+ --ffd:"Nunito","Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+ --ffb:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;
+ color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ffb);font-weight:500;line-height:1.85;font-size:16px}
+h1,h2,h3{font-family:var(--ffb);font-weight:900;line-height:1.4;margin:0;text-wrap:balance}
+p{margin:.5em 0}
+.shell{max-width:760px;margin:0 auto;padding:14px 16px 24px}
+.small{font-size:.85rem;color:var(--mute)}
+.note{font-size:.8rem;color:var(--mute);margin:.8em 0 0;line-height:1.75}
+.h2{font-size:1.22rem;margin-bottom:.3em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 20px;margin:16px 0;box-shadow:0 10px 30px rgba(60,40,140,.08)}
+.card h3{font-size:1.02rem;margin-bottom:.3em}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 0 12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--brand);min-width:0}
+.brand.light{color:#fff}
+.dots{display:grid;grid-template-columns:repeat(2,10px);gap:3px;flex:none}
+.dots i{width:10px;height:10px;border-radius:3px;display:block}
+.dots i:nth-child(1){background:#e24c43}.dots i:nth-child(2){background:#f2a227}.dots i:nth-child(3){background:#19b08f}.dots i:nth-child(4){background:#4a86ee}
+.who{font-weight:900;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top .row{gap:6px}
+.top .btn{min-height:36px;padding:4px 14px;font-size:.85rem;border-radius:999px}
+.btn{font:inherit;font-weight:700;border:2px solid var(--line);background:#fff;color:var(--ink);padding:10px 16px;border-radius:14px;cursor:pointer;min-height:46px;transition:border-color .15s,background .15s,transform .1s,filter .15s}
+.btn:hover{border-color:var(--brand2);background:#faf8ff}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));border-color:transparent;color:#fff;box-shadow:0 8px 18px rgba(75,63,160,.28)}
+.btn.primary:hover{background:linear-gradient(135deg,var(--brand),var(--brand2));filter:brightness(1.08)}
+.btn.ghost{color:var(--mute)}
+.btn.danger{color:#c0392b;border-color:#f0c9c4}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.block{display:block;width:100%;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+label{display:block;font-weight:900;margin:.5em 0 .3em}
+input[type=text],textarea{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+input[type=text]:focus,textarea:focus{border-color:var(--brand2)}
+textarea{resize:vertical}
+.lhero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(140deg,#35298a 0%,#6648dc 58%,#a066f0 100%);padding:26px 20px 96px;border-radius:0 0 40px 40px}
+.lhero:before,.lhero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.1);pointer-events:none}
+.lhero:before{width:280px;height:280px;right:-90px;top:-100px}
+.lhero:after{width:190px;height:190px;left:-70px;bottom:-80px}
+.lhero .inner{position:relative;max-width:728px;margin:0 auto}
+.lhero h1{font-size:2.1rem;line-height:1.3;margin:22px 0 6px;text-shadow:0 2px 12px rgba(0,0,0,.15)}
+.ltag{font-weight:700;opacity:.92;margin:0 0 22px}
+.axes4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.axtile{background:#fff;color:var(--ink);border-radius:18px;padding:12px 4px 10px;text-align:center;box-shadow:0 10px 22px rgba(20,10,70,.22)}
+.axtile b{display:block;font-family:var(--ffd);font-weight:900;font-size:1.45rem;line-height:1.1;color:var(--c)}
+.axtile span{display:block;font-size:.7rem;line-height:1.35;margin-top:5px;color:var(--mute);font-weight:700}
+.shell.up{margin-top:-58px;position:relative}
+.steps{list-style:none;margin:16px 0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 16px}
+.steps b{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:var(--ffd);font-weight:900;font-size:1.1rem}
+.steps li:nth-child(1) b{background:#e24c43}.steps li:nth-child(2) b{background:#d97706}.steps li:nth-child(3) b{background:#0f9d82}
+.steps strong{display:block;font-weight:900;line-height:1.5}
+.steps span{display:block;font-size:.82rem;color:var(--mute);line-height:1.5}
+.qprog{height:10px;background:#e4e0f0;border-radius:99px;overflow:hidden}
+.qfill{height:100%;border-radius:99px;background:linear-gradient(90deg,#e24c43,#f2a227,#19b08f,#4a86ee,#8456b0);transition:width .25s}
+.progtxt{font-size:.82rem;color:var(--mute);margin:6px 0 0;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:12px}
+.chip{font:inherit;font-family:var(--ffd);font-weight:800;font-size:.85rem;padding:6px 0;border:2px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;color:var(--mute)}
+.chip.done{background:var(--tint);border-color:var(--brand2);color:var(--brand)}
+.chip.cur{background:var(--brand);border-color:var(--brand);color:#fff}
+.qcard{padding:24px 20px}
+.qno{display:inline-flex;align-items:baseline;gap:4px;background:var(--tint);color:var(--brand);border-radius:999px;padding:2px 14px;font-family:var(--ffd);font-weight:900;font-size:.95rem}
+.qno small{font-weight:700;opacity:.7;font-size:.8rem}
+.qtext{font-size:1.32rem;line-height:1.65;margin:.7em 0 .9em}
+.opt{--oc:#5560e0;--ot:#eceefd;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;text-align:left;width:100%;font:inherit;font-weight:700;background:#fff;border:2px solid var(--line);border-radius:18px;padding:15px 16px;margin:10px 0;cursor:pointer;color:var(--ink);transition:border-color .15s,background .15s}
+.opt.b{--oc:#e8743b;--ot:#fdeee5}
+.opt .ch{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--ot);color:var(--oc);font-family:var(--ffd);font-weight:900;font-size:1.15rem}
+.opt:hover{border-color:var(--oc)}
+.opt.sel{border-color:var(--oc);background:var(--ot)}
+.opt.sel .ch{background:var(--oc);color:#fff}
+.nav{display:flex;gap:10px}
+.nav .btn{flex:1}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:24px 18px 26px;color:#fff;background:linear-gradient(140deg,var(--h1),var(--h2));margin:4px 0 16px;box-shadow:0 18px 40px rgba(60,40,140,.22)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
+.hero:before{width:250px;height:250px;right:-80px;top:-100px}
+.hero:after{width:170px;height:170px;left:-60px;bottom:-70px}
+.hero-in{position:relative}
+.eyebrow{font-weight:700;font-size:.85rem;opacity:.95;margin:0 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{background:#fff;border-radius:20px;padding:12px 4px 10px;text-align:center;box-shadow:0 10px 20px rgba(20,10,60,.22)}
+.tile b{display:block;font-family:var(--ffd);font-weight:900;font-size:2.7rem;line-height:1.05;color:var(--c,#6b6784)}
+.tile span{display:block;font-size:.72rem;font-weight:700;color:var(--mute);margin-top:4px;line-height:1.35}
+.tiles.sm .tile{border-radius:16px;padding:8px 2px 7px;box-shadow:0 6px 14px rgba(20,10,60,.2)}
+.tiles.sm .tile b{font-size:1.9rem}
+.tname{font-size:2rem;line-height:1.3;margin:22px 0 8px;text-shadow:0 2px 10px rgba(0,0,0,.14)}
+.lead{font-size:1.04rem;line-height:1.85;margin:.2em 0 .8em;font-weight:700}
+.herometa{font-size:.78rem;opacity:.92;margin:.8em 0 0;font-weight:700}
+.details{display:grid;gap:10px;margin:12px 0 2px}
+.detail{--dc:var(--brand);border-radius:16px;background:#fff;border:1px solid var(--line);border-left:7px solid var(--dc);padding:12px 14px}
+.detail h3{font-size:.86rem;color:var(--dc);margin:0 0 2px}
+.detail p{margin:0}
+.detail.d1{--dc:#1f9d6a}.detail.d2{--dc:#c76a00}.detail.d3{--dc:#4b3fa0}
+.trait{padding:16px 0;border-top:1px solid var(--line)}
+.trait:first-of-type{border-top:0}
+.trait-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.trait-key{background:var(--c);color:#fff;border-radius:10px;padding:0 10px;font-family:var(--ffd);font-weight:900;font-size:.9rem;line-height:1.75}
+.trait-name{font-weight:900}
+.pill{margin-left:auto;font-size:.76rem;font-weight:700;border-radius:999px;padding:1px 12px;line-height:1.7}
+.pill.strong{background:var(--c);color:#fff}
+.pill.soft{background:var(--t);color:var(--c)}
+.pill.mid,.pill.na{background:#eceaf2;color:var(--mute)}
+.trait-main{display:flex;align-items:baseline;gap:10px;margin:8px 0 8px;flex-wrap:wrap}
+.pct{font-family:var(--ffd);font-weight:900;font-size:2.3rem;line-height:1;color:var(--c)}
+.pct small{font-size:1rem;margin-left:1px}
+.side{font-weight:900;font-size:1.05rem}
+.side.muted{color:var(--mute);font-weight:700;font-size:.95rem}
+.meter{height:14px;border-radius:99px;background:var(--s);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--c);border-radius:99px}
+.meter-l{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;font-size:.8rem;color:var(--mute);font-weight:700;line-height:1.5}
+.meter-l span:last-child{text-align:right}
+.meter-l .on{color:var(--ink)}
+.meter-l .on em{color:var(--c)}
+.meter-l em{font-style:normal;font-family:var(--ffd);font-weight:900;margin:0 4px}
+.trait-d{font-size:.85rem;color:var(--mute);margin:.5em 0 0;line-height:1.7}
+.mbhead{--h1:#4b3fa0;--h2:#7a5af0;margin:-22px -20px 16px;padding:20px 18px 20px;color:#fff;background:linear-gradient(140deg,var(--h1),var(--h2));border-radius:23px 23px 0 0}
+.mbhead .eyebrow{margin-bottom:12px;font-size:.95rem}
+.lead2{font-weight:900;font-size:1.05rem;line-height:1.8;margin:0}
+.check{--c:var(--brand);border-top:1px solid var(--line);padding:14px 0}
+.check:first-of-type{border-top:0}
+.check .ck-t{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.check .ck-k{background:var(--c);color:#fff;border-radius:8px;padding:0 8px;font-family:var(--ffd);font-weight:900;font-size:.82rem}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.segopt{position:relative;display:block;margin:0;font-weight:700}
+.segopt input{position:absolute;top:0;left:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.segopt span{display:block;padding:7px 16px;border:2px solid var(--line);border-radius:999px;background:#fff;font-size:.9rem}
+.segopt input:checked+span{background:var(--c);border-color:var(--c);color:#fff}
+.segopt input:focus-visible+span{outline:3px solid var(--brand2);outline-offset:2px}
+.rev{border-top:1px solid var(--line);padding:12px 0}
+.rev:first-of-type{border-top:0}
+.rev .tag{display:inline-block;font-family:var(--ffd);font-weight:900;font-size:.8rem;background:#fdeee5;color:#b4541f;border-radius:8px;padding:0 9px;margin-right:6px}
+details summary{cursor:pointer;font-weight:900;color:var(--brand)}
+.alist{font-size:.88rem;margin-top:6px}
+.alist div{border-top:1px solid var(--line);padding:9px 0}
+.alist .rs{color:var(--mute)}
+.actions{position:sticky;bottom:0;z-index:20;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));margin:0 -16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.actions .btn{flex:1 1 92px;font-size:.88rem;padding:6px 8px;min-height:40px}
+.banner{background:#fff4dc;border:1px solid #ecd28a;border-radius:14px;padding:10px 14px;margin:12px 0;font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#2a2640;color:#fff;padding:10px 18px;border-radius:99px;font-size:.9rem;font-weight:700;z-index:80;max-width:92vw;text-align:center}
+.foot{font-size:.8rem;color:var(--mute);text-align:center;margin-top:22px}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(30,22,70,.6);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+.modalbox{background:#fff;border-radius:24px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:20px}
+.modalbox h3{margin-top:0;font-size:1.1rem;color:var(--brand)}
+.modalbox img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;margin-top:6px}
+.modalbox textarea{font-size:.8rem;min-height:200px}
+.modalbox .row{margin-top:12px;justify-content:flex-end;position:sticky;bottom:-20px;background:#fff;padding:10px 0 4px}
+.static .actions,.static .noprint{display:none}
+@media (max-width:420px){.tile b{font-size:2.2rem}.tname{font-size:1.7rem}.lhero h1{font-size:1.8rem}.tile span{font-size:.66rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff}
+ .shell{padding:0;max-width:none}
+ .actions,.noprint,.top,.qprog,.progtxt,.toast,.modal{display:none!important}
+ .card,.hero{break-inside:avoid;box-shadow:none}
+ textarea{border:1px solid #ccc;min-height:3em}
+}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:.9rem;line-height:1.7;margin:.9em 0 .2em;padding:12px 14px;border-radius:14px;background:var(--tint);border:1px solid var(--line);cursor:pointer}
+.consent input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--brand)}
+.sync{display:inline-flex;align-items:center;font-size:.8rem;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--tint);color:var(--brand);line-height:1.6}
+.sync.ok{background:#e4f6ee;color:#157a52}.sync.err{background:#fdeceb;color:#b3322b}.sync.wait{background:#fff3df;color:#8f5400}
+.sharebox{border-left:5px solid var(--brand2)}
+.sharebox ul{margin:.3em 0 .6em 1.3em;padding:0;font-size:.9rem;line-height:1.85}
+.syncrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:.7em}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="config.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ================= データ ================= */
+const AXES=[
+ {key:'R/P',grp:'my',name:'判断のものさし',
+  L:{ch:'R',t:'結果重視（Result）',d:'どんな結果を生むかで、良し悪しを考える'},
+  R:{ch:'P',t:'筋・原則重視（Principle）',d:'約束・原則・手順を守ることを軸に考える'}},
+ {key:'C/W',grp:'my',name:'思いやりの向く先',
+  L:{ch:'C',t:'身近な人から（Close）',d:'家族や友人など、縁のある人をまず大切にする'},
+  R:{ch:'W',t:'誰にも同じ重さ（Wide）',d:'縁の有無に関わらず、誰にも同じ重さで考える'}},
+ {key:'I/H',grp:'my',name:'自由と調和',
+  L:{ch:'I',t:'自由と自己責任（Individual）',d:'一人ひとりの自由と、自分で引き受ける姿勢を大切にする'},
+  R:{ch:'H',t:'調和と支え合い（Harmony）',d:'みんなの調和と、支え合うことを大切にする'}},
+ {key:'N/K',grp:'my',name:'変化への構え',
+  L:{ch:'N',t:'変えていく（New）',d:'新しいやり方に変えていく選択をしやすい'},
+  R:{ch:'K',t:'守り育てる（Keep）',d:'続いてきたものを守り、育てる選択をしやすい'}},
+ {key:'E/I',grp:'mbti',name:'エネルギーの向き',
+  L:{ch:'E',t:'外向',d:'人と過ごす・外に出ることで力が出る'},
+  R:{ch:'I',t:'内向',d:'一人や少人数で、考える時間に力が出る'}},
+ {key:'S/N',grp:'mbti',name:'ものの見方',
+  L:{ch:'S',t:'現実重視（感覚）',d:'具体的な事実・実績・今できることを見る'},
+  R:{ch:'N',t:'可能性重視（直観）',d:'全体像・意味・まだない可能性を見る'}},
+ {key:'T/F',grp:'mbti',name:'判断のしかた',
+  L:{ch:'T',t:'論理重視（思考）',d:'筋道や客観的な基準で決める'},
+  R:{ch:'F',t:'気持ち重視（感情）',d:'人の気持ち・調和・自分の価値観で決める'}},
+ {key:'J/P',grp:'mbti',name:'進め方',
+  L:{ch:'J',t:'計画重視（判断）',d:'先に決めて、段取りよく進める'},
+  R:{ch:'P',t:'柔軟重視（知覚）',d:'状況を見て、選択肢を残して進める'}}
+];
+const GROUPS={
+ my:{title:'① マイシナ型：価値観・倫理観のタイプ（30問）',thr:[0.75,0.6],
+     strengthNote:'強さは、多く選んだ側の割合で決めています（75%以上で「はっきり」、60%以上で「やや」、それ未満は「ほぼ中間」）。「ほぼ中間」の軸は、反対の文字になっていた可能性も同じくらいあります。',
+     typeNote:'この解説は、同じ文字の組み合わせに多く見られる傾向を短くまとめたものです。当てはまらない部分があって当然で、どちらの側がよいということもありません。近いかどうかは自分で決めます。'},
+ mbti:{title:'② MBTI風：性格のタイプ（20問・公式のMBTI®とは別の簡易版）',thr:[1,0.8],
+     strengthNote:'強さは、多く選んだ側の割合で決めています（100%で「はっきり」、80%以上で「やや」、それ未満は「ほぼ中間」）。各軸の質問が5問の簡易判定なので、参考程度に見てください。',
+     typeNote:'軸ごとの質問が5問ずつしかない簡易判定です。特に「ほぼ中間」の軸は、参考程度に見てください。結果は当日の気分でも変わります。'}
+};
+const MIN_ANS=3;
+
+/* 質問 | Aの内容 | Bの内容 | 軸 | Aなら | Bなら */
+const RAW=`休日の理想的な過ごし方は？|多くの人と交流して刺激を得る|一人や少人数で静かに充電する|E/I|E|I
+仕事でより重視したいのは？|安定した収入や雇用|挑戦や自己成長の機会|N/K|K|N
+成功したと思える状態は？|自分で決めた目標を達成して、自分が納得できている|周りの人が喜び、一緒に幸せになれている|I/H|I|H
+新しいことを学ぶとき、わかりやすいのは？|具体的な手順や実例から入る|全体像や原理、たとえ話から入る|S/N|S|N
+先にした約束と、直前に入った大事な用件が重なったら？|先にした約束なので、予定どおりに守る|事情を話して、今の最善を選ぶ|R/P|P|R
+チームで働くときに心地よい役割は？|メンバーを支えて、力を引き出す|全体をリードして、方向性を示す|T/F|F|T
+社会に貢献したいと思う形は？|仕組みやサービスを作り、多くの人に届ける|目の前の人の悩みを、直接解決する|C/W|W|C
+目標を達成する上で大切なのは？|計画通りに着実に進めること|状況に応じて柔軟に軌道修正すること|J/P|J|P
+日々の生活でより大切にしたいのは？|変化や予想外の出来事による刺激|ルーティンによる安心感とリズム|N/K|N|K
+時代に合わなくなったと感じるルールがあったら？|目的に合わないなら、見直しの前でも柔軟に扱う|変えたいなら正式な手続きで。それまでは守る|R/P|R|P
+考えを整理するとき、しやすいのは？|一人でじっくり考えてから人に話す|誰かに話しながら考えをまとめる|E/I|I|E
+困ったときの頼り方は？|遠慮なく頼り、頼られる関係でいたい|なるべく自分の力でやり切りたい|I/H|H|I
+人の話を聞くとき、つい注目するのは？|話の裏にある意味や、これからの可能性|実際にあった出来事や具体的な事実|S/N|N|S
+恩返しについて、近い考えは？|助けてくれた人には、特に手厚くお返ししたい|助けてくれた人にもそうでない人にも、同じように誠実でいたい|C/W|C|W
+自分のミスで相手に迷惑をかけたとき、一番大切にしたいのは？|誠実に筋を通して、きちんと謝ること|損害を取り戻すなど、実際に埋め合わせること|R/P|P|R
+困難に直面したとき、まず頼るのは？|データや論理的な分析|自分や周りの人の気持ち、大切にしてきた価値観|T/F|T|F
+新しい環境に飛び込むときの判断基準は？|成功の見込みやリスクの低さ|ワクワク感や好奇心の強さ|N/K|K|N
+仕事とプライベートの関係で理想的なのは？|境界を設けず、好きを仕事にして生きる|公私をしっかり分けて、メリハリをつける|J/P|P|J
+何かを公平に決めるとき、近い考えは？|結果が公平なら、途中の手続きは多少省いてもよい|結果が同じでも、手続きは公正に踏むべき|R/P|R|P
+寄付や支援をするなら？|世界で一番困っている人のために|自分の暮らす地域や、顔の見える人のために|C/W|W|C
+初対面の人が多い場では、自然とどう動く？|自分から話しかけて輪に入っていく|話しかけられるのを待ち、聞き役に回る|E/I|E|I
+多数派と違う考えを持ったときは？|多数派と違っても、自分の考えを大事にする|多数派にも理由があるはずなので、まず合わせて学ぶ|I/H|I|H
+学ぶことの目的として近いのは？|実務や生活にすぐ役立つスキルを得る|教養や視野を広げ、人間性を深める|S/N|S|N
+悪気なく人を傷つけてしまった人について、近い考えは？|誠実に守るべきことを守っていたなら、責めるべきではない|悪気がなくても、結果が重ければ責任はある|R/P|P|R
+誰かから感謝されたいポイントは？|専門知識やスキルの高さ|気配りや人間的な温かさ|T/F|T|F
+10年後の自分に期待したい姿は？|今の想像を超える新しい挑戦をしている姿|今の延長線上で着実に積み上げた姿|N/K|N|K
+採用担当として、同じ能力の友人と初対面の人から選ぶなら？|縁のある友人を選ぶ|縁は関係なく、公平に選ぶ|C/W|C|W
+ストレスを感じやすいのは、どちらの状態？|予定が決まっておらず、先が見えない|予定や手順をきっちり決められて、自由が利かない|J/P|J|P
+地域やコミュニティの集まりについて、近い考えは？|できる範囲で参加して、一員として支える|負担に感じるなら、参加しなくてもよい|I/H|H|I
+成果のために、少しグレーなやり方が提案されたら？|誰も困らず成果が出るなら、使ってよい|筋が通らないなら、成果が下がっても使わない|R/P|R|P
+気分転換や機嫌をとるのに効果的なのは？|一人でゆっくり休んで気持ちを整える|人に会ったり外に出たりして気分転換する|E/I|I|E
+古くから続く慣習について、近い考えは？|長く続いてきたものには理由があるので、まず大切にしたい|今の時代に合わなければ、変えていきたい|N/K|K|N
+情報の受け取り方で好むのは？|背景やストーリーが伝わる深い情報|要点が整理された効率的な情報|S/N|N|S
+大きな失敗をした人について、近い考えは？|失敗は本人が引き受けて、そこから学ぶものだ|失敗は本人だけでなく、周りの支え方の問題でもある|I/H|I|H
+災害後、避難所の物資が足りないときは？|全員で公平に分け、自分の家族の分も例外にしない|まず自分の家族や親しい人の分を確保する|C/W|W|C
+失敗したときの受け止め方に近いのは？|落ち込んでも気持ちを切り替えて前を向く|原因を分析して、次に活かす教訓にする|T/F|F|T
+正直に話すと、誰かが深く傷つく場面では？|どんな場面でも、嘘はつかない|傷つけないために、事実を伏せたり小さな嘘をつくこともある|R/P|P|R
+課題や仕事の締め切りに向けて、あなたは？|締め切り間近の集中力で、一気に仕上げる|締め切りより前に、余裕を持って終わらせる|J/P|P|J
+大切な家族が、軽い不正をしてしまったら？|まず家族の味方になり、守る|家族でも、不正は不正として正す|C/W|C|W
+「誰にも言わないで」と聞いた友人の秘密が、誰かの危険につながりそうなら？|危険を防ぐため、約束を破ってでも伝える|約束した以上、勝手には話さない|R/P|R|P
+大人数の集まり（飲み会・イベントなど）のあとは？|まだ話し足りない、もっと盛り上がりたいと感じる|どっと疲れて、早く一人になりたいと感じる|E/I|E|I
+周りに理解されにくい選択（働き方・生き方など）をするなら？|周りに説明して、理解を得てから決めたい|理解されなくても、自分で決めてよい|I/H|H|I
+アイデアを出すとき、あなたは？|現実的に実現できそうなものから考える|実現性は後回しで、自由に発想を広げる|S/N|S|N
+うまくいっていない組織や仕組みを立て直すなら？|失敗のリスクがあっても、思い切って変える|少しずつ手直しして、壊れないように進める|N/K|N|K
+大勢が助かるが、決まりを破る必要がある緊急事態では？|緊急時こそ、決められた範囲で動く|助かる人の数を優先して、決まりを破る|R/P|P|R
+意見が対立したときにとりやすい行動は？|調和を保ちつつ妥協点を探る|納得いくまで徹底的に議論する|T/F|F|T
+今の暮らしと将来の世代について、近い考えは？|まだ会わない将来の世代のために、今の暮らしを少し抑える|今を生きる身近な人の暮らしを優先する|C/W|W|C
+旅行の計画は？|行き先・時間・予約までしっかり決めてから出発する|大まかな方向だけ決めて、現地で流れに任せる|J/P|J|P
+社会の仕組みについて、近い考えは？|自分で稼いだものは、できるだけ自分で使い道を決めたい|多く稼いだ人が多く負担して、支え合う仕組みがあってよい|I/H|I|H
+新しい挑戦をするか迷ったとき、近いのは？|失敗して失うものが大きいので、慎重に確かめてから動く|失敗しても、挑戦しなかった後悔の方が大きい|N/K|K|N`;
+const QS=RAW.split('\n').map((l,i)=>{const p=l.split('|');return{no:i+1,q:p[0],a:p[1],b:p[2],axis:p[3],la:p[4],lb:p[5]};});
+
+/* タイプ名, 要約, 力が出やすい場面, 迷いやすい場面, 自分に聞いてみたい問い */
+const MY={
+RCIN:['秘密基地のパイオニア','身近な人にとって良い結果を生むために、自分で決めて新しい道を試す傾向があります。','家族や仲間のために、動かない状況を自分の判断で変えられる場面。','新しい挑戦が、身近な人に負担をかけそうなとき。','身近な人を大切にすることと、挑戦することは、どこで両立し、どこでぶつかる？'],
+RCIK:['キャンプの頼れる装備番','身近な人の暮らしが安定するよう、自分で考えて堅実に備える傾向があります。','大切な人の生活を支える計画を、自分の裁量で進められる場面。','安定を守りたい気持ちと、目の前の誰かの急な頼みがぶつかるとき。','守りたい暮らしとは、具体的に誰の、どんな毎日？'],
+RCHN:['お祭り団のムードメーカー','身近な仲間みんなにとって良い結果になるよう、周りを巻き込んで変えていく傾向があります。','チームや身近なコミュニティを、より良い方向へ一緒に動かす場面。','変えたい方向に賛成しない仲間がいるとき。','仲間の納得と変化のスピード、どちらを優先したい？'],
+RCHK:['焚き火を囲むシェルター守','身近な人たちが安心して過ごせる場を、周りと協力して大切に守り育てる傾向があります。','家族・職場・地域など、顔の見える場の居心地を保ち、支える場面。','場の安定を保つことが、必要な変化を遅らせているかもしれないとき。','あなたが守りたい居場所は、誰にとっても居心地がよいだろうか？'],
+RWIN:['未来を創るマッドサイエンティスト','より多くの人にとって良い結果になる方法を、自分の頭で考え、新しい形で試す傾向があります。','縁のない人にも届く新しい仕組みや方法を、自由に考え試せる場面。','全体のためでも、目の前の大切な人を後回しにしそうなとき。','遠くの誰かのための挑戦で、身近な人に何を待ってもらっている？'],
+RWIK:['街を描くグランドデザイナー','広い視点で結果を比べ、自分なりの考えで、無理のない堅実な形を選ぶ傾向があります。','状況を冷静に比べ、長く続く土台を一人でも作れる場面。','合理的な選択が、近しい人の気持ちとずれるとき。','数字や結果では測れない大切さは、あなたにとって何？'],
+RWHN:['時代を動かすプロデューサー','社会全体や多くの人の利益のために、周りと力を合わせて変化を起こす傾向があります。','立場の違う人を巻き込み、大きな変化を進める場面。','全体の利益のために、少数の人の事情を押し切りそうなとき。','変化の途中で取り残される人は、誰だろう？'],
+RWHK:['街のインフラを支える整備士','多くの人が安心して暮らせるよう、周りと協力して仕組みを地道に維持・改善する傾向があります。','目立たなくても、みんなの生活を支える仕組みを保つ場面。','現状維持が、誰かの負担になり続けているかもしれないとき。','みんなのために保っているものを、見直すとしたらどこ？'],
+PCIN:['信念のソロトラベラー','大切な人との約束や自分の信念を軸に、自由に新しい道へ進む傾向があります。','自分の信じる筋を通しながら、新しいことに踏み出す場面。','信念と、身近な人の反対がぶつかるとき。','これだけは曲げたくない筋は何？ それはなぜ？'],
+PCIK:['路地裏のこだわりマイスター','身近な人への誠実さと自分の流儀を、変わらず守り続ける傾向があります。','自分のやり方と約束を、ぶれずに積み重ねられる場面。','流儀が、近しい人の事情と合わなくなったとき。','あなたの流儀のうち、誰かのために譲れるものはある？'],
+PCHN:['信頼で結ぶバンドリーダー','仲間との約束と信頼を土台に、みんなで場を良い方向へ変えていく傾向があります。','信頼関係を軸に、仲間と一緒に新しいことを始める場面。','変化のために、これまでの約束を見直す必要が出たとき。','約束を守ることと、状況に合わせて変えることの境目は？'],
+PCHK:['老舗ののれんを守る若旦那','身近な人や共同体との約束・伝統を大切にして、丁寧に受け継ぐ傾向があります。','長く続く関係や習わしを、周りと一緒に守る場面。','伝統や約束が、いまの誰かを苦しめているかもしれないとき。','受け継ぎたいものと、手放してもよいものの違いは？'],
+PWIN:['常識を問い直す哲学者','誰にも等しく通じる筋を、自分の頭で考え続け、必要なら常識も問い直す傾向があります。','公正さの基準を、自分で考え直して提案できる場面。','原則を通すことが、現実の誰かを傷つけそうなとき。','誰にとっても正しい、と言える基準は何だろう？'],
+PWIK:['ブレない羅針盤の航海士','誰に対しても同じ原則を、自分で考えたうえで、揺らがず守る傾向があります。','状況に流されず、一貫した判断を保てる場面。','原則を守ることで、柔軟さや温かさが足りないと見られるとき。','原則の例外を認めるとしたら、どんなときだろう？'],
+PWHN:['ルールを編み直すゲームマスター','誰もが納得できるルールや手続きを、みんなで話し合いながらつくり直す傾向があります。','利害の違う人たちの間に立ち、公正なルールを整える場面。','手続きを大切にするあまり、変化が遅れてしまうとき。','納得とスピード、あなたはどこまで時間をかけられる？'],
+PWHK:['街の平和を守る灯台守','誰にも公平な約束事とみんなの安心を、地道に守り続ける傾向があります。','ルールや手続きを丁寧に守り、組織や社会の信頼を支える場面。','決まりを守ることと、目の前の人の事情の間で板挟みになるとき。','公平さを守るために、あなたが引き受けているものは何？']
+};
+/* 要約, 力が出やすい場面, しんどくなりやすい場面 */
+const MB={
+ISTJ:['事実と手順を大切にし、決めたことをこつこつ最後までやり遂げる傾向があります。','役割やルールがはっきりしていて、責任を持って任される場面。','急な方針転換や、根拠があいまいなまま進む場面。'],
+ISFJ:['身近な人の役に立つことを、丁寧に、長く続ける傾向があります。','相手が必要としていることが見えて、具体的に支えられる場面。','頼まれると断れず、自分の時間や余裕がなくなる場面。'],
+INFJ:['人や物事の背景にある意味を静かに考え、理想に向けて動く傾向があります。','少人数で深く話し、意味を感じられる目標に向かう場面。','表面的なやり取りが続く場面や、理想と現実の差が大きい場面。'],
+INTJ:['全体の構図をつかみ、長い目で見た計画を自分で組み立てる傾向があります。','自分で考え、設計できる裁量がある場面。','理由の説明なく、慣例や雰囲気で決まる場面。'],
+ISTP:['手を動かして仕組みを理解し、状況に合わせて落ち着いて対応する傾向があります。','自分のペースで試し、問題解決を任される場面。','細かな報告や長い会議、感情のやり取りが続く場面。'],
+ISFP:['自分の感覚や価値観を大切にしながら、穏やかに周りと関わる傾向があります。','自分らしさを認められ、好きなことに没頭できる場面。','競争や厳しい締切が続く場面や、価値観に合わないことを求められる場面。'],
+INFP:['自分の価値観を軸に、物事の意味や可能性を探る傾向があります。','自分が大切だと思えることに、時間をかけられる場面。','効率だけを求められる場面や、本音を出しにくい場面。'],
+INTP:['物事の仕組みを筋道立てて解き明かすのが好きな傾向があります。','自由に考え、納得するまで掘り下げられる場面。','決まった手順の繰り返しや、急ぎの結論を求められる場面。'],
+ESTP:['今その場で動き、現実的に対処していく傾向があります。','変化が多く、行動の結果がすぐ見える場面。','長期の計画づくりや、じっと座って考える時間が続く場面。'],
+ESFP:['人と楽しい時間を分かち合い、場を明るくする傾向があります。','人と関わりながら体験でき、反応がすぐ返ってくる場面。','一人で黙々と進める作業や、堅苦しい手続きが続く場面。'],
+ENFP:['新しい人やアイデアに関心が広がり、周りも巻き込んで動く傾向があります。','自由な発想が歓迎され、新しいことを始められる場面。','細かな管理や、同じ作業の繰り返しが続く場面。'],
+ENTP:['議論やアイデア出しを通して、新しいやり方を試すのが好きな傾向があります。','既存のやり方に疑問を出し、試せる場面。','決まった手順を守り続ける場面や、地道な仕上げ作業が続く場面。'],
+ESTJ:['目標と段取りを決め、人や物事をまとめて動かす傾向があります。','役割と基準が明確で、成果が見える場面。','方針があいまいな場面や、ルールが守られない場面。'],
+ESFJ:['周りの様子に気を配り、場の調和を保つ傾向があります。','人の役に立っている実感があり、感謝が返ってくる場面。','対立や批判が多い場面や、孤立しやすい場面。'],
+ENFJ:['人の成長や可能性に目を向け、周りを巻き込んで進める傾向があります。','人を支えながら、みんなで目標に向かう場面。','人に気を配りすぎて疲れる場面や、冷たい人間関係の場面。'],
+ENTJ:['目標に向けて筋道を立て、人を動かして実現する傾向があります。','大きな目標があり、決める権限もある場面。','意思決定が遅い場面や、感情的な議論が続く場面。']
+};
+
+/* ================= 保存（この端末のブラウザ内だけ） ================= */
+const STORE='mysina.values.v1', SESS='mysina.values.v1.current';
+let storageOK=true;
+function loadDB(){
+  try{const s=localStorage.getItem(STORE);const d=s?JSON.parse(s):null;if(d&&d.users)return d;}catch(e){storageOK=false;}
+  return {users:{}};
+}
+function saveDB(){
+  try{localStorage.setItem(STORE,JSON.stringify(DB));}catch(e){storageOK=false;}
+}
+let DB=loadDB();
+if(!Array.isArray(DB.del))DB.del=[];
+try{localStorage.setItem(STORE+'.t','1');localStorage.removeItem(STORE+'.t');}catch(e){storageOK=false;}
+let curKey=null;
+try{curKey=sessionStorage.getItem(SESS);}catch(e){}
+function setCur(k){curKey=k;try{k?sessionStorage.setItem(SESS,k):sessionStorage.removeItem(SESS);}catch(e){}}
+const normName=s=>String(s||'').normalize('NFKC').replace(/\s+/g,' ').trim();
+const keyOf=n=>normName(n).toLowerCase();
+const user=()=>curKey&&DB.users[curKey]||null;
+
+/* ================= 計算（スプレッドシートの採点表と同じ） ================= */
+function isAns(v){return v==='A'||v==='B';}
+function answeredCount(u){return QS.filter(q=>isAns(u.answers[q.no])).length;}
+function calc(ans){
+  return AXES.map(ax=>{
+    let nl=0,nr=0;
+    QS.forEach(q=>{
+      if(q.axis!==ax.key)return;
+      const a=ans[q.no]; if(!isAns(a))return;
+      const ch=a==='A'?q.la:q.lb;
+      if(ch===ax.L.ch)nl++; else if(ch===ax.R.ch)nr++;
+    });
+    const n=nl+nr, th=GROUPS[ax.grp].thr;
+    let judge,strength;
+    if(n<MIN_ANS){judge='？';strength='回答不足';}
+    else{
+      judge=nl>nr?ax.L.ch:(nr>nl?ax.R.ch:'X');
+      if(nl===nr)strength='同点';
+      else{const r=Math.round(Math.max(nl,nr)/n*1000);strength=r>=Math.round(th[0]*1000)?'はっきり':(r>=Math.round(th[1]*1000)?'やや':'ほぼ中間');}
+    }
+    return {ax,nl,nr,n,judge,strength};
+  });
+}
+function buildModel(u){
+  const rs=calc(u.answers);
+  const grp=g=>{const r=rs.filter(x=>x.ax.grp===g);const code=r.map(x=>x.judge).join('');const ok=r.every(x=>x.judge!=='？'&&x.judge!=='X');const tbl=g==='my'?MY:MB;return{g,rs:r,code,ok,info:ok?tbl[code]:null};};
+  const rev=[];
+  QS.forEach(q=>{
+    const a=u.answers[q.no]; if(!isAns(a))return;
+    const r=rs.find(x=>x.ax.key===q.axis);
+    if(r.judge==='？'||r.judge==='X')return;
+    const ch=a==='A'?q.la:q.lb;
+    if(ch!==r.judge)rev.push({q,a,ch,judge:r.judge,reason:(u.reasons[q.no]||'').trim()});
+  });
+  const d=new Date();
+  return {name:u.name,answered:answeredCount(u),my:grp('my'),mbti:grp('mbti'),rev,checks:u.checks||{},u,
+          dateStr:d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate(),
+          dateKey:d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+}
+const sideLabel=(ax,ch)=>{const s=ax.L.ch===ch?ax.L:ax.R;return s.ch+'　'+s.t;};
+const choice=(q,a)=>a==='A'?q.a:q.b;
+
+/* ================= 画面 ================= */
+const $app=document.getElementById('app');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let view='login', idx=0, gridOpen=false;
+
+function toast(msg){
+  const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);
+  setTimeout(()=>t.remove(),2600);
+}
+/* Google Apps Script から配っているか（枠内で表示されるが、ダウンロードや確認ダイアログは使える） */
+const GAS=!!(window.google&&window.google.script&&window.google.script.run);
+/* 埋め込み表示（ダウンロード・印刷・確認ダイアログが使えない環境）かどうか */
+const SANDBOX=!GAS&&(function(){try{return !!window.claude||window.self!==window.top;}catch(e){return true;}})();
+async function copyFrom(ta,text){
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);return true;}}catch(e){}
+  try{ta.focus();ta.select();ta.setSelectionRange(0,text.length);return document.execCommand('copy');}catch(e){return false;}
+}
+function dialog(o){
+  return new Promise(res=>{
+    const w=document.createElement('div');w.className='modal';
+    const btns=o.buttons||[{label:'OK',value:true,cls:'primary'}];
+    w.innerHTML='<div class="modalbox" role="dialog" aria-modal="true"><h3>'+esc(o.title||'')+'</h3>'+
+      (o.message?'<p>'+esc(o.message).replace(/\n/g,'<br>')+'</p>':'')+
+      (o.text!=null?'<textarea readonly rows="10"></textarea>':'')+(o.img?'<div class="imgwrap"></div>':'')+
+      '<div class="row">'+btns.map((b,i)=>'<button type="button" class="btn '+(b.cls||'')+'" data-i="'+i+'">'+esc(b.label)+'</button>').join('')+'</div></div>';
+    document.body.appendChild(w);
+    const ta=w.querySelector('textarea'); if(ta)ta.value=o.text;
+    if(o.img){const im=new Image();im.alt='結果の画像';im.src=o.img;w.querySelector('.imgwrap').appendChild(im);}
+    const done=v=>{w.remove();res(v);};
+    w.addEventListener('click',e=>{
+      const bt=e.target.closest('button[data-i]');
+      if(!bt){if(e.target===w&&o.dismiss!==false)done(false);return;}
+      const b=btns[+bt.dataset.i];
+      if(b.copy){copyFrom(ta,o.text).then(ok=>toast(ok?'コピーしました':'コピーできませんでした。枠を長押しして「コピー」を選んでください'));return;}
+      done(b.value);
+    });
+    if(ta){ta.addEventListener('focus',()=>{try{ta.select();}catch(e){}});}
+  });
+}
+function askConfirm(msg,okLabel,cls){
+  return dialog({title:'確認',message:msg,buttons:[{label:'やめる',value:false},{label:okLabel||'OK',value:true,cls:cls||'primary'}]});
+}
+function showText(title,message,text){
+  return dialog({title:title,message:message,text:text,dismiss:false,buttons:[{label:'コピーする',copy:true,cls:'primary'},{label:'閉じる',value:true}]});
+}
+function banner(){
+  return storageOK?'':'<div class="banner">このブラウザでは回答を保存できないようです（プライベートモードなど）。結果は、必ず'+(SANDBOX?'「結果をコピー」で文章にして':'ダウンロードして')+'残してください。</div>';
+}
+
+/* ---- 色（軸ごとに固有の色。白い文字が載る濃さにそろえてある） ---- */
+const COLS={'R/P':'#e24c43','C/W':'#d97706','I/H':'#0f9d82','N/K':'#3b72d9','E/I':'#2f8fb5','S/N':'#c07f00','T/F':'#2f9e6b','J/P':'#8456b0'};
+const mixW=(h,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*t+255*(1-t)).toString(16).padStart(2,'0')).join('');
+AXES.forEach(a=>{a.col=COLS[a.key];a.tint=mixW(a.col,.14);a.soft=mixW(a.col,.26);});
+const HERO={
+  my:{RC:['#e24c43','#f0704f'],RW:['#3b72d9','#5b91ec'],PC:['#1f9d6a','#35b585'],PW:['#7d4fb0','#9a72cc']},
+  mbti:{NT:['#7d4fb0','#9a72cc'],NF:['#1f9d6a','#35b585'],SJ:['#2f8fb5','#47a9d0'],SP:['#c46500','#dc8317']},
+  none:['#4b3fa0','#7a5af0']
+};
+function heroColors(g,t){
+  if(!t.ok)return HERO.none;
+  if(g==='my')return HERO.my[t.code.slice(0,2)]||HERO.none;
+  const c=t.code,k=c[1]==='N'?'N'+c[2]:'S'+(c[3]==='J'?'J':'P');
+  return HERO.mbti[k]||HERO.none;
+}
+const sideOf=r=>(r.judge==='？'||r.judge==='X')?null:(r.ax.L.ch===r.judge?r.ax.L:r.ax.R);
+const shortSide=r=>{const s=sideOf(r);return s?s.t.replace(/（.*）/,''):'―';};
+
+function loginHtml(){
+  return `<div class="lhero"><div class="inner">
+   <div class="brand light"><span class="dots"><i></i><i></i><i></i><i></i></span><span>マイシナ</span></div>
+   <h1>価値観・倫理観シート</h1>
+   <p class="ltag">50問の2択から、あなたの価値観の傾向を4つの軸で見ます</p>
+   <div class="axes4">${AXES.filter(a=>a.grp==='my').map(a=>`<div class="axtile" style="--c:${a.col}"><b>${esc(a.L.ch)}/${esc(a.R.ch)}</b><span>${esc(a.name)}</span></div>`).join('')}</div>
+  </div></div>
+  <div class="shell up">
+  ${banner()}
+  <form id="loginForm" class="card" autocomplete="off">
+    <label for="nm">あなたの名前（ニックネームでもOK）</label>
+    <input type="text" id="nm" maxlength="30" placeholder="例：たろう" required>
+    ${COLLECT?`<label class="consent" for="agree"><input type="checkbox" id="agree"><span>下の「管理者に送られる内容」を確認しました。（はじめて使うときだけ、チェックを入れてください）</span></label>`:''}
+    <button class="btn primary block" type="submit">はじめる ／ つづきから</button>
+    <p class="note">前に使った名前を入れると、その続きから開きます。</p>
+  </form>
+  <ol class="steps">
+    <li><b>1</b><div><strong>名前を入れて始める</strong><span>ニックネームでかまいません</span></div></li>
+    <li><b>2</b><div><strong>50問の2択に答える</strong><span>理由は、書きたい人だけで大丈夫です</span></div></li>
+    <li><b>3</b><div><strong>結果を見て、残す</strong><span>${SANDBOX?'画像や文章にして保存できます':'画像・HTML・テキストで保存できます'}</span></div></li>
+  </ol>
+  ${COLLECT?`<div class="card sharebox">
+    <h3>管理者に送られる内容</h3>
+    <p class="small">この診断の回答と結果は、マイシナの管理者（運営メンバー）だけが見られるスプレッドシートに、自動で送られます。話し合いや振り返りに使うためです。他の参加者には見えません。</p>
+    <ul>
+      <li>名前（入力したもの）</li>
+      <li>50問への回答と、書いた「理由」</li>
+      <li>結果（タイプと、各軸の数）と、結果を見て確かめたこと</li>
+    </ul>
+    <p class="small">理由は任意です。管理者に知られたくないことは、書かなくて大丈夫です。結果ページの「この名前のデータを削除」を押すと、送った記録も消えます。この端末にも、同じ内容が保存されます。共有の端末では、終わったらログアウトしてください。</p>
+  </div>`:`<div class="card">
+    <h3>保存について</h3>
+    <p class="small">入力した名前と回答は、<b>この端末のこのブラウザの中にだけ</b>保存されます。サーバーには送られず、他の人や運営には見えません。そのかわり、別の端末や別のブラウザでは同じ名前で入っても見られません。結果は、${SANDBOX?'画像や文章にして':'ダウンロードして'}残しておくと安心です。共有の端末では、終わったらログアウトしてください。</p>
+  </div>`}
+  <details class="card"><summary>別の端末・ブラウザから引き継ぐ</summary>
+    <p class="small">前の端末で「データを書き出す（コピー）」した文章を下に貼り付けるか、書き出したファイル（.json）を選ぶと、この端末に読み込めます。</p>
+    <textarea id="imptxt" rows="3" placeholder="コピーした引き継ぎデータをここに貼り付け"></textarea>
+    <button type="button" class="btn block" data-act="import-paste">貼り付けた内容を読み込む</button>
+    <p class="small" style="margin-top:12px">ファイルから読み込む場合：</p>
+    <input type="file" accept="application/json,.json" data-import>
+  </details>
+  <p class="foot">これは診断ではなく、あなたの回答から計算した「一つの見方」です。</p>
+  </div>`;
+}
+
+function topbar(u){
+  return `<div class="top noprint"><div class="brand"><span class="dots"><i></i><i></i><i></i><i></i></span><span class="who">${esc(u.name)} さん</span></div>
+  <div class="row"><button class="btn ghost" data-act="grid">一覧</button><button class="btn ghost" data-act="result">結果</button><button class="btn ghost" data-act="logout">ログアウト</button></div></div>`;
+}
+function quizHtml(){
+  const u=user(), q=QS[idx], a=u.answers[q.no], n=answeredCount(u);
+  const grid=gridOpen?`<div class="card noprint"><div class="small">番号を押すと、その質問に移動します。色がついているのは回答済みです。</div><div class="grid">${QS.map((x,i)=>`<button class="chip ${isAns(u.answers[x.no])?'done':''} ${i===idx?'cur':''}" data-act="goto" data-i="${i}">${x.no}</button>`).join('')}</div></div>`:'';
+  return `<div class="shell">${banner()}${topbar(u)}
+  <div class="qprog noprint" role="progressbar" aria-valuemin="0" aria-valuemax="${QS.length}" aria-valuenow="${n}"><div class="qfill" style="width:${n/QS.length*100}%"></div></div>
+  <div class="progtxt">回答済み ${n} / ${QS.length} 問</div>
+  ${grid}
+  <div class="card qcard">
+    <span class="qno">Q${q.no}<small>/ ${QS.length}</small></span>
+    <h2 class="qtext">${esc(q.q)}</h2>
+    <button class="opt a ${a==='A'?'sel':''}" data-act="ans" data-ch="A"><span class="ch">A</span><span>${esc(q.a)}</span></button>
+    <button class="opt b ${a==='B'?'sel':''}" data-act="ans" data-ch="B"><span class="ch">B</span><span>${esc(q.b)}</span></button>
+    <label for="rs">そう考える理由（任意${sharing(u)?'・管理者にも見えます':''}）</label>
+    <textarea id="rs" rows="3" data-reason="${q.no}" placeholder="書きたいときだけで大丈夫です">${esc(u.reasons[q.no]||'')}</textarea>
+  </div>
+  <div class="nav">
+    <button class="btn" data-act="prev" ${idx===0?'disabled':''}>← 前へ</button>
+    ${idx===QS.length-1?'<button class="btn primary" data-act="result">結果を見る</button>':'<button class="btn primary" data-act="next">次へ →</button>'}
+  </div>
+  <p class="note">回答は押すたびに自動で保存されます。途中でやめても、同じ名前で入れば続きから再開できます。</p>
+  ${sharing(u)?`<div class="syncrow noprint">${syncChip(u)}</div>`:''}
+  </div>`;
+}
+
+function tileHtml(r,sm){
+  const ok=r.judge!=='？'&&r.judge!=='X';
+  return `<div class="tile" style="--c:${ok?r.ax.col:'#9a96ad'}"><b>${esc(r.judge)}</b><span>${esc(shortSide(r))}</span></div>`;
+}
+function heroHtml(m){
+  const t=m.my, hc=heroColors('my',t), info=t.info;
+  const title=info?info[0]:(m.answered===0?'まだ回答がありません':'結果はまだ出ていません');
+  const lead=info?info[1]:(m.answered===0?'質問に答えると、ここにあなたのタイプが出ます。':'「？」は回答が足りない軸、「X」は同数で決められなかった軸です。質問を見直すと決まるかもしれません。');
+  return `<section class="hero" style="--h1:${hc[0]};--h2:${hc[1]}"><div class="hero-in">
+   <p class="eyebrow">${esc(m.dateStr)}　${esc(m.name)} さんの結果</p>
+   <div class="tiles">${t.rs.map(r=>tileHtml(r)).join('')}</div>
+   <h1 class="tname">${esc(title)}</h1>
+   <p class="lead">${esc(lead)}</p>
+   <p class="herometa">回答 ${m.answered} / ${QS.length} 問　診断ではなく、回答から計算した「一つの見方」です</p>
+  </div></section>`;
+}
+function traitHtml(r){
+  const a=r.ax,n=r.n,ok=r.judge!=='？'&&r.judge!=='X',w=sideOf(r);
+  const pl=n?Math.round(r.nl/n*100):0;
+  const pct=n?Math.round(Math.max(r.nl,r.nr)/n*100):0;
+  const cls=r.strength==='はっきり'?'strong':(r.strength==='やや'?'soft':(r.strength==='ほぼ中間'?'mid':'na'));
+  return `<div class="trait" style="--c:${a.col};--t:${a.tint};--s:${a.soft}">
+   <div class="trait-top"><span class="trait-key">${esc(a.key)}</span><span class="trait-name">${esc(a.name)}</span><span class="pill ${cls}">${esc(r.strength)}</span></div>
+   <div class="trait-main">${ok?`<span class="pct">${pct}<small>%</small></span><span class="side">${esc(w.ch)}　${esc(w.t)}</span>`:`<span class="side muted">${n<MIN_ANS?'まだ決められません（回答が足りません）':'同数で、決められませんでした'}</span>`}</div>
+   <div class="meter" role="img" aria-label="${esc(a.L.ch)} ${r.nl}問、${esc(a.R.ch)} ${r.nr}問"><i style="width:${pl}%"></i></div>
+   <div class="meter-l"><span class="${ok&&r.judge===a.L.ch?'on':''}">${esc(a.L.ch)}　${esc(a.L.t)}<em>${r.nl}</em></span><span class="${ok&&r.judge===a.R.ch?'on':''}"><em>${r.nr}</em>${esc(a.R.ch)}　${esc(a.R.t)}</span></div>
+   ${ok?`<p class="trait-d">${esc(w.d)}</p>`:''}
+  </div>`;
+}
+function detailHtml(items){
+  return `<div class="details">${items.map(x=>`<div class="detail ${x[2]}"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join('')}</div>`;
+}
+function myBodyHtml(m){
+  const t=m.my, info=t.info;
+  return `<section class="card"><h2 class="h2">${esc(GROUPS.my.title)}</h2>
+   ${info?detailHtml([['力が出やすい場面',info[2],'d1'],['迷いやすい場面',info[3],'d2'],['自分に聞いてみたい問い',info[4],'d3']]):'<p class="small">4文字がそろうと、ここに場面と問いが表示されます。</p>'}
+   <p class="note">${esc(GROUPS.my.typeNote)}</p></section>
+  <section class="card"><h2 class="h2">4つの軸の内訳</h2>${t.rs.map(traitHtml).join('')}<p class="note">${esc(GROUPS.my.strengthNote)}</p></section>`;
+}
+function mbtiHtml(m){
+  const t=m.mbti, hc=heroColors('mbti',t), info=t.info;
+  return `<section class="card"><div class="mbhead" style="--h1:${hc[0]};--h2:${hc[1]}">
+    <p class="eyebrow">${esc(GROUPS.mbti.title)}</p><div class="tiles sm">${t.rs.map(r=>tileHtml(r)).join('')}</div></div>
+   ${info?`<p class="lead2">${esc(info[0])}</p>${detailHtml([['力が出やすい場面',info[1],'d1'],['しんどくなりやすい場面',info[2],'d2']])}`:`<p class="small">${m.answered===0?'回答がそろうと、この4文字の見方が表示されます。':'4文字がそろっていないため、この見方はまだ表示できません。'}</p>`}
+   <div style="margin-top:10px">${t.rs.map(traitHtml).join('')}</div>
+   <p class="note">${esc(GROUPS.mbti.strengthNote)}</p><p class="note">${esc(GROUPS.mbti.typeNote)}</p></section>`;
+}
+const RATINGS=[['close','近い'],['partly','一部だけ近い'],['far','近くない']];
+function checksHtml(m,editable){
+  const rows=m.my.rs.concat(m.mbti.rs).map(r=>{
+    const ax=r.ax, w=sideOf(r), c=m.checks[ax.key]||{};
+    let inner;
+    if(editable){
+      inner=`<div class="seg">${RATINGS.map(x=>`<label class="segopt"><input type="radio" name="ck-${esc(ax.key)}" data-check="${esc(ax.key)}" value="${x[0]}" ${c.rating===x[0]?'checked':''}><span>${x[1]}</span></label>`).join('')}</div>
+      <textarea rows="2" data-note="${esc(ax.key)}" placeholder="どこが近い・違う？（自分の言葉で）">${esc(c.note||'')}</textarea>`;
+    }else{
+      const lab=(RATINGS.find(x=>x[0]===c.rating)||[])[1];
+      inner=`<div class="small">${lab?esc(lab):'（未記入）'}${c.note?'　／　'+esc(c.note):''}</div>`;
+    }
+    return `<div class="check" style="--c:${ax.col}"><div class="ck-t"><span class="ck-k">${esc(ax.key)}</span><b>${esc(ax.name)}</b><span>→　${w?esc(sideLabel(ax,r.judge)):'―'}</span></div>${inner}</div>`;
+  }).join('');
+  return `<section class="card"><h2 class="h2">③ 結果を自分で確かめる</h2><p class="note" style="margin-top:0">出た結果が自分に近いかどうかは、あなたが決めます。軸ごとに「近い？」と、どこが近い・違うかを書いてみてください。</p>${rows}</section>`;
+}
+function revHtml(m){
+  const items=m.rev.map(x=>`<div class="rev"><span class="tag">No.${x.q.no}</span>${esc(x.q.q)}<div class="small">選んだ側：${esc(x.a)}（${esc(x.ch)}）${esc(choice(x.q,x.a))}　／　判定：${esc(x.judge)}</div>${x.reason?`<div class="small">理由：${esc(x.reason)}</div>`:''}</div>`).join('');
+  return `<section class="card"><h2 class="h2">④ 結果と逆を選んだ質問</h2><p class="note" style="margin-top:0">判定の文字とは反対の側を選んだ質問と、そのときの理由（書いた人だけ）です。結果に収まらない、あなたの揺れや例外を見つける手がかりにしてください。</p>${items||'<p class="small">判定と逆を選んだ質問は、ありませんでした。</p>'}</section>`;
+}
+function allAnswersHtml(m){
+  const u=m.u;
+  return `<details class="card"><summary>全${QS.length}問の回答を見る</summary><div class="alist">${QS.map(q=>{const a=u.answers[q.no];return `<div><b>No.${q.no}</b>　${esc(q.q)}<br>${isAns(a)?esc(a+'：'+choice(q,a)):'（未回答）'}${(u.reasons[q.no]||'').trim()?`<div class="rs">理由：${esc(u.reasons[q.no])}</div>`:''}</div>`;}).join('')}</div></details>`;
+}
+function resultHtml(m,editable){
+  return heroHtml(m)+myBodyHtml(m)+mbtiHtml(m)+checksHtml(m,editable)+revHtml(m)+allAnswersHtml(m);
+}
+function resultPage(){
+  const u=user(), m=buildModel(u);
+  return `<div class="shell">${banner()}${topbar(u)}
+  ${resultHtml(m,true)}
+  <div class="card noprint"><h3>データの管理</h3>
+   ${sharing(u)?`<div class="syncrow">${syncChip(u)}<button class="btn" data-act="sync-now">いま送り直す</button></div><p class="note" style="margin-top:.5em">回答と結果は、管理者だけが見られるスプレッドシートに自動で送られます。</p>`:''}
+   <div class="row" style="margin-top:.7em"><button class="btn" data-act="export">${SANDBOX?'データをコピー（引き継ぎ用）':'データを書き出す（引き継ぎ用 .json）'}</button><button class="btn danger" data-act="delete">この名前のデータを削除</button></div>
+   <p class="note">${SANDBOX?'コピーした文章を、別の端末の「別の端末・ブラウザから引き継ぐ」に貼り付けると読み込めます。':'書き出したファイルは、別の端末で「別の端末・ブラウザから引き継ぐ」から読み込めます。'}</p></div>
+  <div class="actions noprint">
+   ${SANDBOX?`<button class="btn primary" data-act="dl-img">結果を画像で保存</button>
+   <button class="btn" data-act="dl-txt">結果をコピー（テキスト）</button>`:`<button class="btn primary" data-act="dl-img">画像で保存</button>
+   <button class="btn" data-act="dl-html">HTMLで保存</button>
+   <button class="btn" data-act="dl-txt">テキストで保存</button>
+   <button class="btn" data-act="print">印刷・PDF</button>`}
+   <button class="btn ghost" data-act="back">見直す</button>
+  </div></div>`;
+}
+
+function render(keep){
+  const u=user();
+  if(!u){view='login';}
+  $app.innerHTML=view==='login'?loginHtml():view==='quiz'?quizHtml():resultPage();
+  if(!keep)window.scrollTo(0,0);
+  if(view==='login'){const nm=document.getElementById('nm');if(nm&&window.innerWidth>600)nm.focus();}
+}
+
+/* ================= ダウンロード ================= */
+const safeName=s=>normName(s).replace(/[\\/:*?"<>|]/g,'_').replace(/\s/g,'_')||'noname';
+function download(filename,mime,text,bom){
+  const blob=new Blob([bom?'﻿'+text:text],{type:mime+';charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function htmlDoc(m){
+  const css=document.getElementById('css').textContent;
+  return `<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(m.name)} さんの価値観・倫理観シート結果</title><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet"><style>${css}</style></head><body class="static"><div class="wrap">${resultHtml(m,false)}<p class="foot">マイシナ 価値観・倫理観シート　${esc(m.dateStr)}</p></div></body></html>`;
+}
+function textDoc(m){
+  const L=[];
+  const hr='────────────────────────';
+  L.push('マイシナ 価値観・倫理観シート　結果','名前：'+m.name,'日付：'+m.dateStr,'回答済み：'+m.answered+' / '+QS.length+' 問','',
+   'これは診断ではなく、あなたの回答から計算で出した「一つの見方」です。近いかどうか、決めるのはあなた自身です。','「MBTI風」は公式のMBTI®とは別の簡易版です。','');
+  ['my','mbti'].forEach(g=>{
+    const t=m[g], info=t.info;
+    L.push(hr,GROUPS[g].title,hr,'結果：'+t.code);
+    if(info){
+      if(g==='my'){L.push('タイプ名：'+info[0],info[1],'力が出やすい場面：'+info[2],'迷いやすい場面：'+info[3],'自分に聞いてみたい問い：'+info[4]);}
+      else{L.push(info[0],'力が出やすい場面：'+info[1],'しんどくなりやすい場面：'+info[2]);}
+    }else L.push('（4文字がそろっていないため、この見方はまだ表示できません。）');
+    L.push('',GROUPS[g].typeNote,'','軸ごとの内訳：');
+    t.rs.forEach(r=>{L.push('  '+r.ax.key+'　'+r.ax.name+'　'+r.ax.L.ch+' '+r.nl+' 対 '+r.nr+' '+r.ax.R.ch+'　判定：'+r.judge+'（'+r.strength+'）','      '+r.ax.L.ch+'：'+r.ax.L.t+' ／ '+r.ax.R.ch+'：'+r.ax.R.t);});
+    L.push('',GROUPS[g].strengthNote,'');
+  });
+  L.push(hr,'③ 結果を自分で確かめる',hr);
+  m.my.rs.concat(m.mbti.rs).forEach(r=>{
+    const c=m.checks[r.ax.key]||{}, lab=(RATINGS.find(x=>x[0]===c.rating)||[])[1]||'（未記入）';
+    const ok=r.judge!=='？'&&r.judge!=='X';
+    L.push(r.ax.key+'　'+r.ax.name+' → '+(ok?sideLabel(r.ax,r.judge):'―')+'　／　'+lab+(c.note?'　／　'+c.note:''));
+  });
+  L.push('',hr,'④ 結果と逆を選んだ質問',hr);
+  if(!m.rev.length)L.push('判定と逆を選んだ質問は、ありませんでした。');
+  m.rev.forEach(x=>{L.push('No.'+x.q.no+'　'+x.q.q,'   選んだ側：'+x.a+'（'+x.ch+'）'+choice(x.q,x.a)+'　／　判定：'+x.judge+(x.reason?'\n   理由：'+x.reason:''));});
+  L.push('',hr,'全'+QS.length+'問の回答',hr);
+  QS.forEach(q=>{const a=m.u.answers[q.no];L.push('No.'+q.no+'　'+q.q,'   '+(isAns(a)?a+'：'+choice(q,a):'（未回答）')+((m.u.reasons[q.no]||'').trim()?'\n   理由：'+m.u.reasons[q.no]:''));});
+  return L.join('\n')+'\n';
+}
+
+/* ================= 画像（PNG） ================= */
+function makeImage(m){
+  const W=1080,P=40,IN=36,X=P+IN,CW=W-2*X;
+  const FD='"Nunito","Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif';
+  const FB='"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif';
+  const fd=(w,s)=>w+' '+s+'px '+FD, fb=(w,s)=>w+' '+s+'px '+FB;
+  const INK='#2a2640',MUTE='#6b6784',LINE='#e4e0f0',BG='#f3f1fa',WHITE='#ffffff';
+  const NOSTART='。、，．）」』】〕！？ー…';
+  function wrap(ctx,str,maxW){
+    const out=[];
+    String(str).split('\n').forEach(par=>{
+      let line='';
+      for(const ch of par){
+        if(line&&ctx.measureText(line+ch).width>maxW&&NOSTART.indexOf(ch)<0){out.push(line);line=ch;}
+        else line+=ch;
+      }
+      out.push(line);
+    });
+    return out;
+  }
+  function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+  function layout(ctx,draw,H){
+    ctx.textBaseline='top';
+    const T=(s,x,y,font,color,align)=>{ctx.font=font;if(!draw)return;ctx.fillStyle=color;ctx.textAlign=align||'left';ctx.fillText(s,x,y);};
+    const PA=(s,x,y,font,color,maxW,lh)=>{
+      ctx.font=font;const ls=wrap(ctx,s,maxW);
+      if(draw)ls.forEach((l,i)=>{ctx.font=font;ctx.fillStyle=color;ctx.textAlign='left';ctx.fillText(l,x,y+lh*i);});
+      return y+lh*ls.length;
+    };
+    const gradient=(x0,y0,x1,y1,c0,c1)=>{const g=ctx.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,c0);g.addColorStop(1,c1);return g;};
+    const tilesRow=(rs,x0,y0,tw,th,gap,big)=>{
+      rs.forEach((r,i)=>{
+        const tx=x0+i*(tw+gap),ok=r.judge!=='？'&&r.judge!=='X';
+        if(draw){ctx.save();ctx.shadowColor='rgba(20,10,60,.28)';ctx.shadowBlur=big?26:18;ctx.shadowOffsetY=big?10:7;rr(ctx,tx,y0,tw,th,big?28:22);ctx.fillStyle=WHITE;ctx.fill();ctx.restore();}
+        T(r.judge,tx+tw/2,y0+(big?20:10),fd(900,big?118:84),ok?r.ax.col:'#9a96ad','center');
+        T(shortSide(r),tx+tw/2,y0+th-(big?54:40),fb(700,big?25:21),MUTE,'center');
+      });
+    };
+    let y=0;
+    /* ---- ヒーロー ---- */
+    const info=m.my.info,hc=heroColors('my',m.my);
+    if(draw){
+      ctx.save();rr(ctx,0,-80,W,H.head+80,56);ctx.clip();
+      ctx.fillStyle=gradient(0,0,W,H.head,hc[0],hc[1]);ctx.fillRect(0,-80,W,H.head+80);
+      ctx.fillStyle='rgba(255,255,255,.12)';
+      ctx.beginPath();ctx.arc(W-60,40,190,0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.arc(30,H.head-20,120,0,Math.PI*2);ctx.fill();
+      ctx.restore();
+    }
+    y=52;
+    T('マイシナ　価値観・倫理観シート',X,y,fb(900,26),'rgba(255,255,255,.96)');y+=46;
+    y=PA(m.dateStr+'　'+m.name+' さんの結果',X,y,fb(700,28),'rgba(255,255,255,.93)',CW,40)+26;
+    const gap=18,tw=(CW-gap*3)/4,th=214;
+    tilesRow(m.my.rs,X,y,tw,th,gap,true);
+    y+=th+44;
+    y=PA(info?info[0]:(m.answered===0?'まだ回答がありません':'結果はまだ出ていません'),X,y,fd(900,66),WHITE,CW,88)+8;
+    y=PA(info?info[1]:'「？」は回答が足りない軸、「X」は同数で決められなかった軸です。',X,y,fb(700,29),'rgba(255,255,255,.97)',CW,46)+22;
+    y=PA('回答 '+m.answered+' / '+QS.length+' 問　診断ではなく、回答から計算した「一つの見方」です',X,y,fb(700,22),'rgba(255,255,255,.9)',CW,32);
+    H.head=y+56;
+    y=H.head+34;
+    /* ---- カードの共通部品 ---- */
+    const begin=key=>{const top=y;if(draw){ctx.save();ctx.shadowColor='rgba(60,40,140,.16)';ctx.shadowBlur=30;ctx.shadowOffsetY=10;rr(ctx,P,top,W-2*P,H[key],28);ctx.fillStyle=WHITE;ctx.fill();ctx.restore();}return top;};
+    const end=(key,top,yy)=>{H[key]=yy-top;y=yy+30;};
+    const detail=(label,text,col,yy)=>{
+      const y0=yy;
+      yy=PA(label,X+28,yy,fb(900,25),col,CW-28,36);
+      yy=PA(text,X+28,yy+2,fb(500,28),INK,CW-28,44);
+      if(draw){rr(ctx,X,y0,9,yy-y0,4.5);ctx.fillStyle=col;ctx.fill();}
+      return yy+24;
+    };
+    const trait=(r,yy)=>{
+      const a=r.ax,n=r.n,ok=r.judge!=='？'&&r.judge!=='X',w=sideOf(r);
+      ctx.font=fd(800,22);const kw=ctx.measureText(a.key).width+30;
+      if(draw){rr(ctx,X,yy,kw,38,12);ctx.fillStyle=a.col;ctx.fill();}
+      T(a.key,X+kw/2,yy+4,fd(800,22),WHITE,'center');
+      T(a.name,X+kw+16,yy+2,fb(900,28),INK);
+      const strong=r.strength==='はっきり',soft=r.strength==='やや';
+      ctx.font=fb(700,22);const pw=ctx.measureText(r.strength).width+34;
+      if(draw){rr(ctx,X+CW-pw,yy,pw,38,19);ctx.fillStyle=strong?a.col:(soft?a.tint:'#eceaf2');ctx.fill();}
+      T(r.strength,X+CW-pw/2,yy+5,fb(700,22),strong?WHITE:(soft?a.col:MUTE),'center');
+      yy+=64;
+      if(ok){
+        const pct=Math.round(Math.max(r.nl,r.nr)/n*100)+'%';
+        ctx.font=fd(900,64);const pwid=ctx.measureText(pct).width;
+        T(pct,X,yy,fd(900,64),a.col);
+        T(w.ch+'　'+w.t,X+pwid+20,yy+22,fb(900,30),INK);
+        yy+=88;
+      }else{
+        yy=PA(n<MIN_ANS?'まだ決められません（回答が足りません）':'同数で、決められませんでした',X,yy,fb(700,27),MUTE,CW,40)+10;
+      }
+      if(draw){
+        rr(ctx,X,yy,CW,30,15);ctx.fillStyle=a.soft;ctx.fill();
+        if(n&&r.nl>0){ctx.save();rr(ctx,X,yy,CW,30,15);ctx.clip();rr(ctx,X,yy,Math.max(30,CW*r.nl/n),30,15);ctx.fillStyle=a.col;ctx.fill();ctx.restore();}
+      }
+      yy+=44;
+      T(a.L.ch+'　'+a.L.t+'　'+r.nl,X,yy,fb(700,23),(ok&&r.judge===a.L.ch)?INK:MUTE,'left');
+      T(r.nr+'　'+a.R.ch+'　'+a.R.t,X+CW,yy,fb(700,23),(ok&&r.judge===a.R.ch)?INK:MUTE,'right');
+      yy+=40;
+      return yy+26;
+    };
+    const traits=(rs,yy)=>{
+      rs.forEach((r,i)=>{
+        if(i>0&&draw){ctx.fillStyle=LINE;ctx.fillRect(X,yy-14,CW,2);}
+        yy=trait(r,yy);
+      });
+      return yy;
+    };
+    /* ---- 傾向の読み方 ---- */
+    let top=begin('c1'),yy=top+IN;
+    yy=PA(GROUPS.my.title,X,yy,fb(900,32),INK,CW,44)+16;
+    if(info){
+      yy=detail('力が出やすい場面',info[2],'#1f9d6a',yy);
+      yy=detail('迷いやすい場面',info[3],'#c76a00',yy);
+      yy=detail('自分に聞いてみたい問い',info[4],'#4b3fa0',yy);
+    }else yy=PA('4文字がそろうと、ここに場面と問いが表示されます。',X,yy,fb(500,27),MUTE,CW,42)+14;
+    yy=PA(GROUPS.my.typeNote,X,yy,fb(500,22),MUTE,CW,32);
+    end('c1',top,yy+IN);
+    /* ---- 4つの軸の内訳 ---- */
+    top=begin('c2');yy=top+IN;
+    yy=PA('4つの軸の内訳',X,yy,fb(900,32),INK,CW,44)+22;
+    yy=traits(m.my.rs,yy);
+    yy=PA(GROUPS.my.strengthNote,X,yy-8,fb(500,22),MUTE,CW,32);
+    end('c2',top,yy+IN);
+    /* ---- MBTI風 ---- */
+    const mt=m.mbti,mc=heroColors('mbti',mt),mi=mt.info;
+    top=begin('c3');yy=top+IN;
+    if(draw){
+      ctx.save();rr(ctx,P,top,W-2*P,H.c3,28);ctx.clip();
+      ctx.fillStyle=gradient(P,top,W-P,top+H.band,mc[0],mc[1]);ctx.fillRect(P,top,W-2*P,H.band);
+      ctx.restore();
+    }
+    yy=PA(GROUPS.mbti.title,X,yy,fb(900,28),WHITE,CW,40)+18;
+    const gap2=14,tw2=(CW-gap2*3)/4,th2=150;
+    tilesRow(mt.rs,X,yy,tw2,th2,gap2,false);
+    yy+=th2;
+    H.band=yy+IN-top;
+    yy+=IN+26;
+    if(mi){
+      yy=PA(mi[0],X,yy,fb(900,29),INK,CW,46)+14;
+      yy=detail('力が出やすい場面',mi[1],'#1f9d6a',yy);
+      yy=detail('しんどくなりやすい場面',mi[2],'#c76a00',yy);
+    }else yy=PA(m.answered===0?'回答がそろうと、この4文字の見方が表示されます。':'4文字がそろっていないため、この見方はまだ表示できません。',X,yy,fb(500,27),MUTE,CW,42)+14;
+    yy+=8;
+    yy=traits(mt.rs,yy);
+    yy=PA(GROUPS.mbti.strengthNote,X,yy-8,fb(500,22),MUTE,CW,32)+10;
+    yy=PA(GROUPS.mbti.typeNote,X,yy,fb(500,22),MUTE,CW,32);
+    end('c3',top,yy+IN);
+    /* ---- フッター ---- */
+    T('マイシナ　価値観・倫理観シート　'+m.dateStr,W/2,y+2,fb(700,22),MUTE,'center');
+    return y+2+22+44;
+  }
+  const H={band:300};
+  const sc=document.createElement('canvas');sc.width=W;sc.height=10;
+  const total=Math.ceil(layout(sc.getContext('2d'),false,H));
+  const cv=document.createElement('canvas');cv.width=W;cv.height=total;
+  const ctx=cv.getContext('2d');
+  ctx.fillStyle=BG;ctx.fillRect(0,0,W,total);
+  layout(ctx,true,H);
+  return cv;
+}
+function downloadBlob(filename,blob){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+/* 画像に使う文字のフォントを先に読み込む（読み込めなければ端末の標準フォントで描く） */
+async function loadFontsFor(m){
+  if(!(document.fonts&&document.fonts.load))return;
+  const sample=JSON.stringify([AXES,GROUPS,m.name,m.my.info,m.mbti.info])+'マイシナ価値観・倫理観シートさんの結果回答問診断ではなく、計算した一つの見方です0123456789%';
+  const jobs=[document.fonts.load('900 64px "Nunito"','RCINPWHKESFTJ？X0123456789%'),
+    document.fonts.load('900 30px "Zen Maru Gothic"',sample),document.fonts.load('700 26px "Zen Maru Gothic"',sample),document.fonts.load('500 26px "Zen Maru Gothic"',sample)];
+  await Promise.race([Promise.allSettled(jobs),new Promise(r=>setTimeout(r,3000))]);
+}
+async function saveImage(u){
+  const m=buildModel(u);let cv;
+  toast('画像を作っています');
+  try{await loadFontsFor(m);}catch(e){}
+  try{cv=makeImage(m);}catch(e){toast('画像を作れませんでした');return;}
+  const name='マイシナ_価値観結果_'+safeName(u.name)+'_'+m.dateKey+'.png';
+  if(SANDBOX){
+    let url;try{url=cv.toDataURL('image/png');}catch(e){toast('画像を作れませんでした');return;}
+    dialog({title:'結果の画像',message:'画像を長押しして「画像を保存」（または「写真に追加」）を選んでください。パソコンでは右クリックで保存できます。',img:url,dismiss:false,buttons:[{label:'閉じる',value:true,cls:'primary'}]});
+  }else{
+    cv.toBlob(b=>{if(!b){toast('画像を作れませんでした');return;}downloadBlob(name,b);toast('画像をダウンロードしました');},'image/png');
+  }
+}
+
+/* ================= 管理者への送信（Googleスプレッドシート） ================= */
+/* Apps Script から配るときはそのまま送る。それ以外は config.js で MYSINA_COLLECT_URL を設定したときだけ動く。
+   埋め込み表示では外部に送れないため使わない */
+const COLLECT=(function(){
+  if(GAS)return 'gas';
+  if(SANDBOX)return '';
+  const v=window.MYSINA_COLLECT_URL;
+  return (typeof v==='string'&&/^https:\/\/script\.google\.com\/(?:a\/macros\/[A-Za-z0-9.-]+|macros)\/s\/[A-Za-z0-9_-]+\/exec$/.test(v))?v:'';
+})();
+const UID_RE=/^[A-Za-z0-9_-]{8,64}$/;
+const SYNC_MS=60000;
+let syncTimer=null, syncing=false, syncErr=false;
+function newUid(){
+  try{const a=new Uint8Array(12);crypto.getRandomValues(a);return Array.from(a,b=>b.toString(16).padStart(2,'0')).join('');}
+  catch(e){return 'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,12);}
+}
+function ensureUid(u){if(!UID_RE.test(u.uid||''))u.uid=newUid();return u.uid;}
+const sharing=u=>!!(COLLECT&&u&&u.share);
+const pending=u=>(u.sentVer||0)<(u.updated||0)||!u.sentAt;
+const hhmm=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');};
+function syncInfo(u){
+  if(syncing)return ['wait','管理者に送信中…'];
+  if(!pending(u))return ['ok','管理者に送信済み（'+hhmm(u.sentAt)+'）'];
+  if(syncErr)return ['err','管理者への送信に失敗しました。通信がもどると自動で再送します'];
+  return ['wait','管理者に送信待ち（まもなく自動で送ります）'];
+}
+function syncChip(u){const i=syncInfo(u);return '<span id="syncst" class="sync '+i[0]+'">'+esc(i[1])+'</span>';}
+function paintSync(){
+  const el=document.getElementById('syncst'),u=user();
+  if(!el||!sharing(u))return;
+  const i=syncInfo(u);el.className='sync '+i[0];el.textContent=i[1];
+}
+function payloadOf(u){
+  const m=buildModel(u);
+  const rows=g=>g.rs.map(x=>x.ax.L.ch+' '+x.nl+' : '+x.nr+' '+x.ax.R.ch+' → '+(x.judge==='？'?'回答不足':x.judge==='X'?'同点':x.judge+'（'+x.strength+'）'));
+  const checks=AXES.map(ax=>{
+    const c=u.checks&&u.checks[ax.key]; if(!c||(!c.rating&&!(c.note||'').trim()))return '';
+    const lab=(RATINGS.find(x=>x[0]===c.rating)||[0,''])[1];
+    return ax.key+'：'+[lab,(c.note||'').trim()].filter(Boolean).join(' ／ ');
+  }).filter(Boolean).join('\n');
+  const answers=QS.filter(q=>isAns(u.answers[q.no])).map(q=>({no:q.no,q:q.q,ch:u.answers[q.no],choice:choice(q,u.answers[q.no]),reason:String(u.reasons[q.no]||'').trim()}));
+  return {app:'mysina-values-submit',action:'save',id:ensureUid(u),name:u.name,answered:m.answered,
+    my:{code:m.my.code,type:m.my.info?m.my.info[0]:'',rows:rows(m.my)},mbti:{code:m.mbti.code,rows:rows(m.mbti)},
+    checks:checks,answers:answers,sentAt:new Date().toISOString()};
+}
+async function postJSON(obj){
+  if(GAS)return new Promise(done=>{
+    const to=setTimeout(()=>done(false),30000);
+    const end=ok=>{clearTimeout(to);done(ok);};
+    google.script.run.withSuccessHandler(j=>end(!!(j&&j.ok))).withFailureHandler(()=>end(false)).submit(JSON.stringify(obj));
+  });
+  const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),30000);
+  try{
+    const r=await fetch(COLLECT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj),signal:ctl.signal,credentials:'omit'});
+    const j=await r.json(); return !!(j&&j.ok);
+  }catch(e){return false;}finally{clearTimeout(to);}
+}
+function scheduleSync(k,ms){
+  if(syncTimer)return;
+  syncTimer=setTimeout(()=>{syncTimer=null;const x=DB.users[k];if(x)syncNow(x);},ms==null?SYNC_MS+Math.random()*10000:ms);
+}
+async function syncNow(u){
+  if(!sharing(u)||syncing)return;
+  clearTimeout(syncTimer);syncTimer=null;
+  const k=keyOf(u.name); ensureUid(u); const ver=u.updated||0;
+  syncing=true;saveDB();paintSync();
+  const ok=await postJSON(payloadOf(u));
+  syncing=false;
+  if(ok){u.sentVer=ver;u.sentAt=Date.now();syncErr=false;}
+  else{syncErr=true;}
+  saveDB();paintSync();
+  if(!ok)scheduleSync(k,45000+Math.random()*15000);
+  else if(pending(u))scheduleSync(k);
+}
+async function flushDeletes(){
+  if(!COLLECT||!DB.del.length)return;
+  for(let w=0;syncing&&w<150;w++)await new Promise(r=>setTimeout(r,200)); /* 送信の途中なら、終わってから削除（順番が入れ替わらないように） */
+  for(const id of DB.del.slice()){
+    if(await postJSON({app:'mysina-values-submit',action:'delete',id:id})){DB.del=DB.del.filter(x=>x!==id);saveDB();}
+    else break;
+  }
+}
+/* 画面を閉じるときの、取りこぼしを減らす送信（届いたかどうかは分からないので、送信済みにはしない） */
+document.addEventListener('visibilitychange',()=>{
+  const u=user();
+  if(document.visibilityState!=='hidden'||!sharing(u)||!pending(u))return;
+  try{
+    if(GAS)google.script.run.submit(JSON.stringify(payloadOf(u)));
+    else navigator.sendBeacon(COLLECT,new Blob([JSON.stringify(payloadOf(u))],{type:'text/plain;charset=utf-8'}));
+  }catch(e){}
+});
+
+/* ================= 操作 ================= */
+function login(name){
+  const nm=normName(name); if(!nm){toast('名前を入れてください');return;}
+  const k=keyOf(nm); let msg;
+  if(COLLECT&&!(DB.users[k]&&DB.users[k].share)){
+    const ag=document.getElementById('agree');
+    if(!(ag&&ag.checked)){toast('「管理者に送られる内容」を確認して、チェックを入れてください');return;}
+  }
+  if(DB.users[k]){msg='「'+DB.users[k].name+'」さんのデータを開きました';}
+  else{DB.users[k]={name:nm,answers:{},reasons:{},checks:{},created:Date.now(),updated:Date.now()};saveDB();msg='「'+nm+'」さんで新しく始めます';}
+  setCur(k);
+  const u=DB.users[k], n=answeredCount(u);
+  if(COLLECT){if(!u.share)u.share=Date.now();ensureUid(u);saveDB();if(pending(u))scheduleSync(k,3000);}
+  if(n>=QS.length){view='result';}
+  else{view='quiz';const f=QS.findIndex(q=>!isAns(u.answers[q.no]));idx=f<0?0:f;gridOpen=false;}
+  render();toast(msg);
+}
+function touch(){const u=user();if(u){u.updated=Date.now();saveDB();if(sharing(u)){scheduleSync(curKey);paintSync();}}}
+
+$app.addEventListener('submit',e=>{
+  if(e.target.id==='loginForm'){e.preventDefault();login(document.getElementById('nm').value);}
+});
+$app.addEventListener('input',e=>{
+  const t=e.target,u=user();if(!u)return;
+  if(t.dataset.reason){u.reasons[t.dataset.reason]=t.value;touch();}
+  else if(t.dataset.note){u.checks[t.dataset.note]=Object.assign({},u.checks[t.dataset.note],{note:t.value});touch();}
+});
+$app.addEventListener('change',e=>{
+  const t=e.target,u=user();
+  if(t.dataset.check&&u){u.checks[t.dataset.check]=Object.assign({},u.checks[t.dataset.check],{rating:t.value});touch();}
+  if(t.hasAttribute&&t.hasAttribute('data-import')&&t.files&&t.files[0]){
+    const r=new FileReader();
+    r.onload=()=>{importData(r.result);};
+    r.readAsText(t.files[0]);t.value='';
+  }
+});
+async function importData(raw){
+  try{
+    const d=JSON.parse(String(raw).trim());
+    if(!d||d.app!=='mysina-values'||!d.user||!normName(d.user.name))throw new Error('x');
+    const name=normName(d.user.name).slice(0,30), k=keyOf(name);
+    if(DB.users[k]&&!(await askConfirm('この端末に「'+DB.users[k].name+'」さんのデータがあります。読み込んだ内容で上書きしますか？','上書きする')))return;
+    const ans={},rs={},ck={};
+    for(let i=1;i<=QS.length;i++){
+      const a=d.user.answers&&d.user.answers[i]; if(a==='A'||a==='B')ans[i]=a;
+      const r=d.user.reasons&&d.user.reasons[i]; if(typeof r==='string'&&r)rs[i]=r;
+    }
+    AXES.forEach(ax=>{
+      const c=d.user.checks&&d.user.checks[ax.key];
+      if(c&&typeof c==='object'){ck[ax.key]={rating:RATINGS.some(x=>x[0]===c.rating)?c.rating:undefined,note:typeof c.note==='string'?c.note:''};}
+    });
+    DB.users[k]={name:name,answers:ans,reasons:rs,checks:ck,created:Date.now(),updated:Date.now()};
+    if(typeof d.user.uid==='string'&&UID_RE.test(d.user.uid))DB.users[k].uid=d.user.uid;
+    saveDB();toast('「'+name+'」さんのデータを読み込みました。名前を入れて始めてください');
+    const nm=document.getElementById('nm');if(nm)nm.value=name;
+    const it=document.getElementById('imptxt');if(it)it.value='';
+  }catch(err){toast('読み込めませんでした。書き出したデータを、そのまま貼り付けてください');}
+}
+$app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const act=b.dataset.act,u=user();
+  if(act==='ans'&&u){const q=QS[idx];u.answers[q.no]=b.dataset.ch;touch();
+    if(sharing(u)&&answeredCount(u)>=QS.length)syncNow(u);
+    render(true);}
+  else if(act==='next'){if(idx<QS.length-1){idx++;render();}}
+  else if(act==='prev'){if(idx>0){idx--;render();}}
+  else if(act==='grid'){if(view!=='quiz'){view='quiz';gridOpen=true;}else gridOpen=!gridOpen;render();}
+  else if(act==='goto'){idx=+b.dataset.i;gridOpen=false;render();}
+  else if(act==='result'){view='result';render();if(sharing(u)&&pending(u))syncNow(u);}
+  else if(act==='back'){view='quiz';gridOpen=true;const f=QS.findIndex(q=>!isAns(u.answers[q.no]));idx=f<0?0:f;render();}
+  else if(act==='logout'){if(sharing(u)&&pending(u))syncNow(u);setCur(null);view='login';render();}
+  else if(act==='sync-now'&&sharing(u)){syncNow(u);toast('管理者に送ります');}
+  else if(act==='dl-img'&&u){saveImage(u);}
+  else if(act==='import-paste'){importData((document.getElementById('imptxt')||{}).value||'');}
+  else if(act==='dl-html'&&u){const m=buildModel(u);download('マイシナ_価値観結果_'+safeName(u.name)+'_'+m.dateKey+'.html','text/html',htmlDoc(m));toast('結果をダウンロードしました');}
+  else if(act==='dl-txt'&&u){const m=buildModel(u);
+    if(SANDBOX)showText('結果をコピー','下の文章をコピーして、メモ・メール・LINEなどに貼り付けて残してください。',textDoc(m));
+    else{download('マイシナ_価値観結果_'+safeName(u.name)+'_'+m.dateKey+'.txt','text/plain',textDoc(m),true);toast('結果をダウンロードしました');}}
+  else if(act==='print'){window.print();}
+  else if(act==='export'&&u){const json=JSON.stringify({app:'mysina-values',version:1,exportedAt:new Date().toISOString(),user:u},null,1);
+    if(SANDBOX)showText('引き継ぎ用データをコピー','コピーした文章を、別の端末の「別の端末・ブラウザから引き継ぐ」に貼り付けてください。',json);
+    else{download('マイシナ_価値観データ_'+safeName(u.name)+'.json','application/json',json);toast('データを書き出しました');}}
+  else if(act==='delete'&&u){
+    askConfirm('「'+u.name+'」さんの回答と結果を、この端末から削除します。'+(sharing(u)?'管理者に送った記録も削除します。':'')+'元に戻せません。よろしいですか？\n（先に「データを書き出す」で残しておくこともできます）','削除する','danger').then(ok=>{
+      if(ok){
+        if(COLLECT&&u.share&&u.uid){DB.del.push(u.uid);}
+        delete DB.users[curKey];saveDB();setCur(null);view='login';render();toast('削除しました');
+        flushDeletes();
+      }
+    });
+  }
+});
+
+if(user()){const u=user();view=answeredCount(u)>=QS.length?'result':'quiz';if(view==='quiz'){const f=QS.findIndex(q=>!isAns(u.answers[q.no]));idx=f<0?0:f;}}
+render();
+if(COLLECT){flushDeletes();const u0=user();if(sharing(u0)&&pending(u0))scheduleSync(curKey,3000);}
+
+/* テスト用に計算だけ公開（画面操作には使わない） */
+window.__mysina={QS:QS,calc:calc,AXES:AXES};
+})();
+</script>
+</body>
+</html>
