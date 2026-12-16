@@ -416,6 +416,16 @@ const SANDBOX=!GAS&&(function(){try{return !!window.claude||window.self!==window
 const LINEAPP=/\bLine\/\d/i.test(navigator.userAgent||'');
 /* 保存を「画像の長押し」と「コピー」に切り替えるか */
 const NODL=SANDBOX||LINEAPP;
+/* LINEの中で開いたら、Safari・Chromeで開き直す（LINEは openExternalBrowser=1 の付いたURLを外部ブラウザで開く）。
+   ここに回答がある人は、移すと見えなくなるので自動では移さない。付けてもLINE内のままなら、くり返さない */
+const extURL=()=>{const x=new URL(location.href);x.searchParams.set('openExternalBrowser','1');return x.href;};
+const hasData=()=>Object.values(DB.users).some(u=>answeredCount(u));
+if(LINEAPP&&!SANDBOX&&!GAS&&!/[?&]openExternalBrowser=1/.test(location.search)&&!hasData())location.replace(extURL());
+function lineNote(){
+  if(!LINEAPP||SANDBOX||GAS)return '';
+  return '<div class="banner noprint">LINEの中で開いています。<a href="'+esc(extURL())+'">Safari・Chromeで開く</a><br>'+
+    (hasData()?'ここで答えた内容は、そのままでは移りません。結果画面の「データをコピー」で控えて、開いた先の最初の画面で読み込んでください。':'開かないときは、画面の端の「︙」や共有ボタンから「ブラウザで開く」を選んでください。')+'</div>';
+}
 async function copyFrom(ta,text){
   try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);return true;}}catch(e){}
   try{ta.focus();ta.select();ta.setSelectionRange(0,text.length);return document.execCommand('copy');}catch(e){return false;}
@@ -449,7 +459,7 @@ function showText(title,message,text){
   return dialog({title:title,message:message,text:text,dismiss:false,buttons:[{label:'コピーする',copy:true,cls:'primary'},{label:'閉じる',value:true}]});
 }
 function banner(){
-  return storageOK?'':'<div class="banner">このブラウザでは回答を保存できないようです（プライベートモードなど）。結果は、必ず'+(NODL?'「結果をコピー」で文章にして':'ダウンロードして')+'残してください。</div>';
+  return lineNote()+(storageOK?'':'<div class="banner">このブラウザでは回答を保存できないようです（プライベートモードなど）。結果は、必ず'+(NODL?'「結果をコピー」で文章にして':'ダウンロードして')+'残してください。</div>');
 }
 
 /* ---- 色（軸ごとに固有の色。白い文字が載る濃さにそろえてある） ---- */
