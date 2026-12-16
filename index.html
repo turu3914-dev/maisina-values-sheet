@@ -974,6 +974,7 @@ function textDoc(m){
 }
 
 /* ================= 画像（PNG） ================= */
+const IMG_MAX_AREA=16000000;
 function makeImage(m){
   const W=1080,P=40,IN=36,X=P+IN,CW=W-2*X;
   const FD='"Nunito","Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif';
@@ -1128,6 +1129,46 @@ function makeImage(m){
     yy=PA(GROUPS.mbti.strengthNote,X,yy-8,fb(500,22),MUTE,CW,32)+10;
     yy=PA(GROUPS.mbti.typeNote,X,yy,fb(500,22),MUTE,CW,32);
     end('c3',top,yy+IN);
+    /* ---- ③ 結果を自分で確かめる ---- */
+    const rule=yy=>{if(draw){ctx.fillStyle=LINE;ctx.fillRect(X,yy,CW,2);}return yy+22;};
+    top=begin('c4');yy=top+IN;
+    yy=PA('③ 結果を自分で確かめる',X,yy,fb(900,32),INK,CW,44)+22;
+    m.my.rs.concat(m.mbti.rs).forEach((r,i)=>{
+      const ax=r.ax,c=m.checks[ax.key]||{},lab=(RATINGS.find(x=>x[0]===c.rating)||[])[1]||'（未記入）';
+      const ok=r.judge!=='？'&&r.judge!=='X';
+      if(i>0)yy=rule(yy);
+      yy=PA(ax.key+'　'+ax.name+' → '+(ok?sideLabel(ax,r.judge):'―'),X,yy,fb(900,24),INK,CW,36);
+      yy=PA('近い？　'+lab,X,yy,fb(700,23),ax.col,CW,34);
+      if((c.note||'').trim())yy=PA(c.note.trim(),X,yy,fb(500,23),INK,CW,34);
+      yy+=14;
+    });
+    end('c4',top,yy+IN-14);
+    /* ---- ④ 結果と逆を選んだ質問 ---- */
+    top=begin('c5');yy=top+IN;
+    yy=PA('④ 結果と逆を選んだ質問（'+m.rev.length+'問）',X,yy,fb(900,32),INK,CW,44)+10;
+    yy=PA('判定の文字とは反対の側を選んだ質問と、そのときの理由です。',X,yy,fb(500,22),MUTE,CW,32)+18;
+    if(!m.rev.length)yy=PA('判定と逆を選んだ質問は、ありませんでした。',X,yy,fb(500,26),INK,CW,40)+14;
+    m.rev.forEach((x,i)=>{
+      if(i>0)yy=rule(yy);
+      yy=PA('No.'+x.q.no+'　'+x.q.q,X,yy,fb(700,24),INK,CW,36)+4;
+      yy=PA('選んだ側：'+x.a+'（'+x.ch+'）'+choice(x.q,x.a),X,yy,fb(900,24),'#4b3fa0',CW,36);
+      yy=PA('結果の判定：'+x.judge,X,yy,fb(700,22),MUTE,CW,32);
+      if(x.reason)yy=PA('理由：'+x.reason,X,yy+2,fb(500,23),INK,CW,34);
+      yy+=14;
+    });
+    end('c5',top,yy+IN-14);
+    /* ---- 全部の回答 ---- */
+    top=begin('c6');yy=top+IN;
+    yy=PA('全'+QS.length+'問の回答',X,yy,fb(900,32),INK,CW,44)+22;
+    QS.forEach((q,i)=>{
+      const a=m.u.answers[q.no],why=String(m.u.reasons[q.no]||'').trim();
+      if(i>0)yy=rule(yy);
+      yy=PA('No.'+q.no+'　'+q.q,X,yy,fb(700,24),INK,CW,36)+4;
+      yy=PA(isAns(a)?a+'：'+choice(q,a):'（未回答）',X,yy,fb(900,24),isAns(a)?'#4b3fa0':MUTE,CW,36);
+      if(why)yy=PA('理由：'+why,X,yy+2,fb(500,23),MUTE,CW,34);
+      yy+=14;
+    });
+    end('c6',top,yy+IN-14);
     /* ---- フッター ---- */
     T('マイシナ　価値観・倫理観シート　'+m.dateStr,W/2,y+2,fb(700,22),MUTE,'center');
     return y+2+22+44;
@@ -1135,8 +1176,11 @@ function makeImage(m){
   const H={band:300};
   const sc=document.createElement('canvas');sc.width=W;sc.height=10;
   const total=Math.ceil(layout(sc.getContext('2d'),false,H));
-  const cv=document.createElement('canvas');cv.width=W;cv.height=total;
+  /* 全部の回答を入れると縦に長くなる。iPhoneは画像の面積が約1677万画素を超えると作れないので、超える分は縮小する */
+  const s=Math.min(1,Math.sqrt(IMG_MAX_AREA/(W*total)));
+  const cv=document.createElement('canvas');cv.width=Math.floor(W*s);cv.height=Math.floor(total*s);
   const ctx=cv.getContext('2d');
+  ctx.scale(s,s);
   ctx.fillStyle=BG;ctx.fillRect(0,0,W,total);
   layout(ctx,true,H);
   return cv;
@@ -1149,7 +1193,7 @@ function downloadBlob(filename,blob){
 /* 画像に使う文字のフォントを先に読み込む（読み込めなければ端末の標準フォントで描く） */
 async function loadFontsFor(m){
   if(!(document.fonts&&document.fonts.load))return;
-  const sample=JSON.stringify([AXES,GROUPS,m.name,m.my.info,m.mbti.info,NICK])+'マイシナ価値観・倫理観シートさんの結果回答問診断ではなく、計算した一つの見方です0123456789%';
+  const sample=JSON.stringify([AXES,GROUPS,QS,RATINGS,m.name,m.my.info,m.mbti.info,NICK,m.u.reasons,m.checks])+'マイシナ価値観・倫理観シートさんの結果回答問診断ではなく、計算した一つの見方です自分で確かめる逆を選んだ質問と理由近い未記入全側判定0123456789%';
   const jobs=[document.fonts.load('900 64px "Nunito"','RCINPWHKESFTJ？X0123456789%'),
     document.fonts.load('900 30px "Zen Maru Gothic"',sample),document.fonts.load('700 26px "Zen Maru Gothic"',sample),document.fonts.load('500 26px "Zen Maru Gothic"',sample)];
   await Promise.race([Promise.allSettled(jobs),new Promise(r=>setTimeout(r,3000))]);
