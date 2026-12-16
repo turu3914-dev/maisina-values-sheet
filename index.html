@@ -412,6 +412,10 @@ function toast(msg){
 const GAS=!!(window.google&&window.google.script&&window.google.script.run);
 /* 埋め込み表示（ダウンロード・印刷・確認ダイアログが使えない環境）かどうか */
 const SANDBOX=!GAS&&(function(){try{return !!window.claude||window.self!==window.top;}catch(e){return true;}})();
+/* LINEの中のブラウザ（ダウンロードを押しても保存されないことがある）かどうか */
+const LINEAPP=/\bLine\/\d/i.test(navigator.userAgent||'');
+/* 保存を「画像の長押し」と「コピー」に切り替えるか */
+const NODL=SANDBOX||LINEAPP;
 async function copyFrom(ta,text){
   try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);return true;}}catch(e){}
   try{ta.focus();ta.select();ta.setSelectionRange(0,text.length);return document.execCommand('copy');}catch(e){return false;}
@@ -445,7 +449,7 @@ function showText(title,message,text){
   return dialog({title:title,message:message,text:text,dismiss:false,buttons:[{label:'コピーする',copy:true,cls:'primary'},{label:'閉じる',value:true}]});
 }
 function banner(){
-  return storageOK?'':'<div class="banner">このブラウザでは回答を保存できないようです（プライベートモードなど）。結果は、必ず'+(SANDBOX?'「結果をコピー」で文章にして':'ダウンロードして')+'残してください。</div>';
+  return storageOK?'':'<div class="banner">このブラウザでは回答を保存できないようです（プライベートモードなど）。結果は、必ず'+(NODL?'「結果をコピー」で文章にして':'ダウンロードして')+'残してください。</div>';
 }
 
 /* ---- 色（軸ごとに固有の色。白い文字が載る濃さにそろえてある） ---- */
@@ -779,11 +783,11 @@ function loginHtml(){
   <ol class="steps">
     <li><b>1</b><div><strong>名前を入れて始める</strong><span>ニックネームでかまいません</span></div></li>
     <li><b>2</b><div><strong>50問の2択に答える</strong><span>理由は、書きたい人だけで大丈夫です</span></div></li>
-    <li><b>3</b><div><strong>結果を見て、残す</strong><span>${SANDBOX?'画像や文章にして保存できます':'画像・HTML・テキストで保存できます'}</span></div></li>
+    <li><b>3</b><div><strong>結果を見て、残す</strong><span>${NODL?'画像や文章にして保存できます':'画像・HTML・テキストで保存できます'}</span></div></li>
   </ol>
   ${COLLECT?'':`<div class="card">
     <h3>保存について</h3>
-    <p class="small">入力した名前と回答は、<b>この端末のこのブラウザの中にだけ</b>保存されます。サーバーには送られず、他の人や運営には見えません。そのかわり、別の端末や別のブラウザでは同じ名前で入っても見られません。結果は、${SANDBOX?'画像や文章にして':'ダウンロードして'}残しておくと安心です。共有の端末では、終わったらログアウトしてください。</p>
+    <p class="small">入力した名前と回答は、<b>この端末のこのブラウザの中にだけ</b>保存されます。サーバーには送られず、他の人や運営には見えません。そのかわり、別の端末や別のブラウザでは同じ名前で入っても見られません。結果は、${NODL?'画像や文章にして':'ダウンロードして'}残しておくと安心です。共有の端末では、終わったらログアウトしてください。</p>
   </div>`}
   <details class="card"><summary>別の端末・ブラウザから引き継ぐ</summary>
     <p class="small">前の端末で「データを書き出す（コピー）」した文章を下に貼り付けるか、書き出したファイル（.json）を選ぶと、この端末に読み込めます。</p>
@@ -907,10 +911,10 @@ function resultPage(){
   <details class="card noprint" id="gallery"><summary>ほかのタイプのキャラクターを見る（全32人）</summary>${galleryHtml([m.my.code,m.mbti.code])}</details>
   <div class="card noprint"><h3>データの管理</h3>
    ${sharing(u)?`<div class="syncrow">${syncChip(u)}<button class="btn" data-act="sync-now">いま送り直す</button></div><p class="note" style="margin-top:.5em">回答と結果は、管理者だけが見られるスプレッドシートに自動で送られます。</p>`:''}
-   <div class="row" style="margin-top:.7em"><button class="btn" data-act="export">${SANDBOX?'データをコピー（引き継ぎ用）':'データを書き出す（引き継ぎ用 .json）'}</button><button class="btn danger" data-act="delete">この名前のデータを削除</button></div>
-   <p class="note">${SANDBOX?'コピーした文章を、別の端末の「別の端末・ブラウザから引き継ぐ」に貼り付けると読み込めます。':'書き出したファイルは、別の端末で「別の端末・ブラウザから引き継ぐ」から読み込めます。'}</p></div>
+   <div class="row" style="margin-top:.7em"><button class="btn" data-act="export">${NODL?'データをコピー（引き継ぎ用）':'データを書き出す（引き継ぎ用 .json）'}</button><button class="btn danger" data-act="delete">この名前のデータを削除</button></div>
+   <p class="note">${NODL?'コピーした文章を、別の端末の「別の端末・ブラウザから引き継ぐ」に貼り付けると読み込めます。':'書き出したファイルは、別の端末で「別の端末・ブラウザから引き継ぐ」から読み込めます。'}</p></div>
   <div class="actions noprint">
-   ${SANDBOX?`<button class="btn primary" data-act="dl-img">結果を画像で保存</button>
+   ${NODL?`<button class="btn primary" data-act="dl-img">結果を画像で保存</button>
    <button class="btn" data-act="dl-txt">結果をコピー（テキスト）</button>`:`<button class="btn primary" data-act="dl-img">画像で保存</button>
    <button class="btn" data-act="dl-html">HTMLで保存</button>
    <button class="btn" data-act="dl-txt">テキストで保存</button>
@@ -1156,9 +1160,9 @@ async function saveImage(u){
   try{await loadFontsFor(m);}catch(e){}
   try{cv=makeImage(m);}catch(e){toast('画像を作れませんでした');return;}
   const name='マイシナ_価値観結果_'+safeName(u.name)+'_'+m.dateKey+'.png';
-  if(SANDBOX){
+  if(NODL){
     let url;try{url=cv.toDataURL('image/png');}catch(e){toast('画像を作れませんでした');return;}
-    dialog({title:'結果の画像',message:'画像を長押しして「画像を保存」（または「写真に追加」）を選んでください。パソコンでは右クリックで保存できます。',img:url,dismiss:false,buttons:[{label:'閉じる',value:true,cls:'primary'}]});
+    dialog({title:'結果の画像',message:'画像を長押しして「画像を保存」（または「写真に追加」）を選んでください。'+(LINEAPP?'長押しで保存できないときは、「閉じる」を押して、結果の画面をスクリーンショットしてください。':'パソコンでは右クリックで保存できます。'),img:url,dismiss:false,buttons:[{label:'閉じる',value:true,cls:'primary'}]});
   }else{
     cv.toBlob(b=>{if(!b){toast('画像を作れませんでした');return;}downloadBlob(name,b);toast('画像をダウンロードしました');},'image/png');
   }
@@ -1359,11 +1363,11 @@ $app.addEventListener('click',e=>{
   else if(act==='import-paste'){importData((document.getElementById('imptxt')||{}).value||'');}
   else if(act==='dl-html'&&u){const m=buildModel(u);download('マイシナ_価値観結果_'+safeName(u.name)+'_'+m.dateKey+'.html','text/html',htmlDoc(m));toast('結果をダウンロードしました');}
   else if(act==='dl-txt'&&u){const m=buildModel(u);
-    if(SANDBOX)showText('結果をコピー','下の文章をコピーして、メモ・メール・LINEなどに貼り付けて残してください。',textDoc(m));
+    if(NODL)showText('結果をコピー','下の文章をコピーして、メモ・メール・LINEなどに貼り付けて残してください。',textDoc(m));
     else{download('マイシナ_価値観結果_'+safeName(u.name)+'_'+m.dateKey+'.txt','text/plain',textDoc(m),true);toast('結果をダウンロードしました');}}
   else if(act==='print'){window.print();}
   else if(act==='export'&&u){const json=JSON.stringify({app:'mysina-values',version:1,exportedAt:new Date().toISOString(),user:u},null,1);
-    if(SANDBOX)showText('引き継ぎ用データをコピー','コピーした文章を、別の端末の「別の端末・ブラウザから引き継ぐ」に貼り付けてください。',json);
+    if(NODL)showText('引き継ぎ用データをコピー','コピーした文章を、別の端末の「別の端末・ブラウザから引き継ぐ」に貼り付けてください。',json);
     else{download('マイシナ_価値観データ_'+safeName(u.name)+'.json','application/json',json);toast('データを書き出しました');}}
   else if(act==='delete'&&u){
     askConfirm('「'+u.name+'」さんの回答と結果を、この端末から削除します。'+(sharing(u)?'管理者に送った記録も削除します。':'')+'元に戻せません。よろしいですか？\n（先に「データを書き出す」で残しておくこともできます）','削除する','danger').then(ok=>{
