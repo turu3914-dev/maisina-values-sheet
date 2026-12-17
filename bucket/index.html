@@ -708,7 +708,6 @@ function page(u,body){
    <div class="row"><button class="btn ghost" data-act="logout">ログアウト</button></div></div>
   <nav class="tabs noprint">${TABS.map(t=>`<button type="button" class="${view===t[0]?'cur':''}" data-act="go" data-v="${t[0]}">${t[1]}</button>`).join('')}</nav>
   ${body}
-  ${sharing(u)?`<div class="syncrow noprint">${syncChip(u)}<button class="btn ghost" data-act="sync-now">いま送る</button></div>`:''}
   </div>`;
 }
 const countText=n=>n<MIN?n+' 個（30個以上が目安。今のままでも次に進めます）':n+' 個、書けました（30個以上）';
@@ -1122,7 +1121,6 @@ $app.addEventListener('click',e=>{
   }
   else if(act==='reorder'){askConfirm('手で入れ替えた順番を消して、大切さと時期の順に並べ直します。よろしいですか？','並べ直す').then(ok=>{if(ok){u.rank=null;touch();render(true);}});}
   else if(act==='logout'){if(sharing(u)&&pending(u))syncNow(u);setCur(null);view='login';render();}
-  else if(act==='sync-now'&&sharing(u)){syncNow(u);toast('運営に送ります');}
   else if(act==='dl-img')saveImage(u);
   else if(act==='dl-html'){download(fileName(u,'html'),'text/html',htmlDoc(u));toast('ダウンロードしました');}
   else if(act==='dl-txt'){
