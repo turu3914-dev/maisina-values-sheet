@@ -575,7 +575,7 @@ const user=()=>curKey&&DB.users[curKey]||null;
 /* ================= 順位の計算 ================= */
 const blankItem=()=>({t:'',c:'',imp:0,w:0,why:'',step:'',due:''});
 const blankItems=n=>Array.from({length:n||MIN},blankItem);
-const countShort=n=>n<MIN?n+' / '+MIN+' 個':n+' 個';
+const countShort=n=>n+' 個';
 const has=x=>!!x.t.trim();
 const filled=u=>u.items.map((x,i)=>i).filter(i=>has(u.items[i]));
 /* 大切さが高い順。同じなら、時期が近い順。それも同じなら、書いた順 */
@@ -669,21 +669,21 @@ function loginHtml(){
     <label for="nm">あなたの名前（ニックネームでもOK）</label>
     <input type="text" id="nm" maxlength="30" placeholder="例：たろう" required>
     ${COLLECT?`<div class="sharebox">
-    <h3>管理者に送られる内容</h3>
-    <p class="small">このシートに書いた内容は、マイシナの管理者（運営メンバー）だけが見られるスプレッドシートに、自動で送られます。話し合いや振り返りに使うためです。他の参加者には見えません。</p>
+    <h3>運営に送られる内容（運営が見ます）</h3>
+    <p class="small">このシートに書いた内容は、マイシナの運営メンバーだけが見られるスプレッドシートに、自動で送られ、運営が読みます。話し合いや振り返りに使うためです。他の参加者には見えません。</p>
     <ul>
       <li>名前（入力したもの）</li>
       <li>書いた「したいこと」と、分類・大切さ・時期・順位</li>
       <li>上位3つの「理由」「最初の一歩」「いつまでに」</li>
     </ul>
-    <p class="small">管理者に知られたくないことは、書かないでください。結果ページの「この名前のデータを削除」を押すと、送った記録も消えます。この端末にも、同じ内容が保存されます。</p>
+    <p class="small">運営に知られたくないことは、書かないでください。結果ページの「この名前のデータを削除」を押すと、送った記録も消えます。この端末にも、同じ内容が保存されます。</p>
     </div>
-    <label class="consent" for="agree"><input type="checkbox" id="agree"><span>上の「管理者に送られる内容」を確認しました。（はじめて使うときだけ、チェックを入れてください）</span></label>`:''}
+    <label class="consent" for="agree"><input type="checkbox" id="agree"><span>上の「運営に送られる内容」を読んで、運営が見ることを確認しました。（はじめて使うときだけ、チェックを入れてください）</span></label>`:''}
     <button class="btn primary block" type="submit">はじめる ／ つづきから</button>
     <p class="note">前に使った名前を入れると、その続きから開きます。</p>
   </form>
   <ol class="steps">
-    <li><b>1</b><div><strong>したいことを書き出す</strong><span>最低30個。もっと書きたいときは欄を増やせます</span></div></li>
+    <li><b>1</b><div><strong>したいことを書き出す</strong><span>30個以上が目安です。届かなくても次に進めます。もっと書きたいときは欄を増やせます</span></div></li>
     <li><b>2</b><div><strong>大切さと時期を選んで、順位を決める</strong><span>自動で並んだあと、自分の手で入れ替えられます</span></div></li>
     <li><b>3</b><div><strong>上位3つの最初の一歩を決めて、残す</strong><span>${NODL?'画像や文章にして保存できます':'画像・HTML・テキストで保存できます'}</span></div></li>
   </ol>
@@ -711,7 +711,7 @@ function page(u,body){
   ${sharing(u)?`<div class="syncrow noprint">${syncChip(u)}<button class="btn ghost" data-act="sync-now">いま送る</button></div>`:''}
   </div>`;
 }
-const countText=n=>n<MIN?n+' / '+MIN+' 個（あと '+(MIN-n)+' 個）':n===MIN?MIN+'個、書けました。もっと書けます':n+'個、書けました（最低の'+MIN+'個を超えています）';
+const countText=n=>n<MIN?n+' 個（30個以上が目安。今のままでも次に進めます）':n+' 個、書けました（30個以上）';
 const barWidth=n=>Math.min(100,n/MIN*100)+'%';
 function writeHtml(u){
   const n=filled(u).length;
@@ -777,7 +777,7 @@ function resultBody(u,editable){
      <h1 class="onetext">${esc(first.t)}</h1>
      <div class="stage">${charaSvg(heroChara(first),'1位の分類にちなんだキャラクター')}</div>
      <p class="herometa">書いた数 ${countShort(o.length)}　今の順番です。いつ変わってもかまいません。</p>
-     <p class="herometa">キャラクターは、1位の分類にちなんだ飾りです。診断の結果ではありません。</p>${o.length<MIN?`<p class="herometa">課題の目安の${MIN}個まで、あと${MIN-o.length}個です。① に戻って足せます。</p>`:''}
+     <p class="herometa">キャラクターは、1位の分類にちなんだ飾りです。診断の結果ではありません。</p>${o.length<MIN?`<p class="herometa">${o.length}個で見ています（30個以上が目安）。足したくなったら ① に戻れます。</p>`:''}
    </div></section>
    <section class="card"><h2 class="h2">上位3つの計画</h2>${editable?'<p class="small">書ける所だけで大丈夫です。最初の一歩は、今週できるくらい小さくすると始めやすくなります。</p>':''}
    ${o.slice(0,PLANN).map((s,r)=>{const x=u.items[s];return `<div class="plan"><div class="rhead"><span class="num">${r+1}</span><b>${esc(x.t)}</b></div><p class="small">${esc(tags(x))}</p>
@@ -931,7 +931,7 @@ async function saveImage(u){
   }
 }
 
-/* ================= 管理者への送信（Googleスプレッドシート） ================= */
+/* ================= 運営への送信（Googleスプレッドシート） ================= */
 /* config.js で MYSINA_BUCKET_URL を設定したときだけ動く */
 const COLLECT=(function(){
   if(SANDBOX)return '';
@@ -950,10 +950,10 @@ const sharing=u=>!!(COLLECT&&u&&u.share);
 const pending=u=>(u.sentVer||0)<(u.updated||0)||!u.sentAt;
 const hhmm=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');};
 function syncInfo(u){
-  if(syncing)return ['wait','管理者に送信中…'];
-  if(!pending(u))return ['ok','管理者に送信済み（'+hhmm(u.sentAt)+'）'];
-  if(syncErr)return ['err','管理者への送信に失敗しました。通信がもどると自動で再送します'];
-  return ['wait','管理者に送信待ち（まもなく自動で送ります）'];
+  if(syncing)return ['wait','運営に送信中…'];
+  if(!pending(u))return ['ok','運営に送信済み（'+hhmm(u.sentAt)+'）'];
+  if(syncErr)return ['err','運営への送信に失敗しました。通信がもどると自動で再送します'];
+  return ['wait','運営に送信待ち（まもなく自動で送ります）'];
 }
 function syncChip(u){const i=syncInfo(u);return '<span id="syncst" class="sync '+i[0]+'">'+esc(i[1])+'</span>';}
 function paintSync(){
@@ -1010,7 +1010,7 @@ function login(name){
   const k=keyOf(nm); let msg;
   if(COLLECT&&!(DB.users[k]&&DB.users[k].share)){
     const ag=document.getElementById('agree');
-    if(!(ag&&ag.checked)){toast('「管理者に送られる内容」を確認して、チェックを入れてください');return;}
+    if(!(ag&&ag.checked)){toast('「運営に送られる内容」を読んで、チェックを入れてください');return;}
   }
   if(DB.users[k]){msg='「'+DB.users[k].name+'」さんのデータを開きました';}
   else{DB.users[k]={name:nm,items:blankItems(),rank:null,created:Date.now(),updated:Date.now()};saveDB();msg='「'+nm+'」さんで新しく始めます';}
@@ -1122,7 +1122,7 @@ $app.addEventListener('click',e=>{
   }
   else if(act==='reorder'){askConfirm('手で入れ替えた順番を消して、大切さと時期の順に並べ直します。よろしいですか？','並べ直す').then(ok=>{if(ok){u.rank=null;touch();render(true);}});}
   else if(act==='logout'){if(sharing(u)&&pending(u))syncNow(u);setCur(null);view='login';render();}
-  else if(act==='sync-now'&&sharing(u)){syncNow(u);toast('管理者に送ります');}
+  else if(act==='sync-now'&&sharing(u)){syncNow(u);toast('運営に送ります');}
   else if(act==='dl-img')saveImage(u);
   else if(act==='dl-html'){download(fileName(u,'html'),'text/html',htmlDoc(u));toast('ダウンロードしました');}
   else if(act==='dl-txt'){
@@ -1136,7 +1136,7 @@ $app.addEventListener('click',e=>{
     else{download(fileName(u,'json'),'application/json',json);toast('データを書き出しました');}
   }
   else if(act==='delete'){
-    askConfirm('「'+u.name+'」さんが書いた内容を、この端末から削除します。'+(sharing(u)?'管理者に送った記録も削除します。':'')+'元に戻せません。よろしいですか？','削除する','danger').then(ok=>{
+    askConfirm('「'+u.name+'」さんが書いた内容を、この端末から削除します。'+(sharing(u)?'運営に送った記録も削除します。':'')+'元に戻せません。よろしいですか？','削除する','danger').then(ok=>{
       if(!ok)return;
       if(COLLECT&&u.share&&u.uid)DB.del.push(u.uid);
       delete DB.users[curKey];saveDB();setCur(null);view='login';render();toast('削除しました');
