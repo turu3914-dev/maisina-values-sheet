@@ -207,6 +207,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--brand2);outlin
 .wrow{display:grid;grid-template-columns:32px minmax(0,1fr) 150px;gap:8px;align-items:center;margin:10px 0}
 select{font:inherit;font-size:.85rem;font-weight:700;padding:11px 6px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);max-width:100%}
 .hint{font-size:.85rem;margin:8px 0}
+.pastebox{width:100%}
 .hint b{color:var(--brand);display:block}
 .rhead{display:flex;gap:10px;align-items:flex-start}
 .rhead b{font-size:1.02rem;line-height:1.7;overflow-wrap:anywhere}
@@ -273,7 +274,8 @@ const HINTS=[
  ['人・つながり','会いたい人、ありがとうを伝えたい人は？　誰と何をしたい？'],
  ['健康・からだ','何歳になっても続けたいことは？　そのために体をどうしたい？'],
  ['暮らし・楽しみ','毎日の中で増やしたい時間は？　好きなものを思いきり楽しむなら？'],
- ['作る・残す・役立つ','自分がいなくなっても残ってほしいものは？　誰の役に立ちたい？']
+ ['作る・残す・役立つ','自分がいなくなっても残ってほしいものは？　誰の役に立ちたい？'],
+ ['どの分類でも','最近ワクワクしたことは？　うらやましいと思った人は、何をしていた？　1日だけ何でもできるなら？']
 ];
 
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -629,7 +631,7 @@ function dialog(o){
     const btns=o.buttons||[{label:'OK',value:true,cls:'primary'}];
     w.innerHTML='<div class="modalbox" role="dialog" aria-modal="true"><h3>'+esc(o.title||'')+'</h3>'+
       (o.message?'<p>'+esc(o.message).replace(/\n/g,'<br>')+'</p>':'')+
-      (o.text!=null?'<textarea readonly rows="10"></textarea>':'')+(o.img?'<div class="imgwrap"></div>':'')+
+      (o.text!=null?'<textarea readonly rows="10"></textarea>':'')+(o.input?'<textarea class="pastebox" rows="10" placeholder="例：\n・オーロラを見る\n・両親と旅行に行く"></textarea>':'')+(o.img?'<div class="imgwrap"></div>':'')+
       '<div class="row">'+btns.map((b,i)=>'<button type="button" class="btn '+(b.cls||'')+'" data-i="'+i+'">'+esc(b.label)+'</button>').join('')+'</div></div>';
     document.body.appendChild(w);
     const ta=w.querySelector('textarea'); if(ta)ta.value=o.text;
@@ -638,7 +640,8 @@ function dialog(o){
       const bt=e.target.closest('button[data-i]');if(!bt)return;
       const b=btns[+bt.dataset.i];
       if(b.copy){copyFrom(ta,o.text).then(ok=>toast(ok?'コピーしました':'コピーできませんでした。枠を長押しして「コピー」を選んでください'));return;}
-      w.remove();res(b.value);
+      const pb=w.querySelector('.pastebox');
+      w.remove();res(o.input&&b.value?{text:pb?pb.value:''}:b.value);
     });
   });
 }
@@ -688,8 +691,8 @@ function loginHtml(){
     <h3>保存について</h3>
     <p class="small">入力した内容は、<b>この端末のこのブラウザの中にだけ</b>保存されます。サーバーには送られず、他の人や運営には見えません。別の端末では見られないので、${NODL?'画像や文章にして':'ダウンロードして'}残しておくと安心です。共有の端末では、終わったらログアウトしてください。</p>
   </div>`}
-  <details class="card"><summary>別の端末・ブラウザから引き継ぐ</summary>
-    <p class="small">前の端末で書き出した文章を下に貼り付けるか、書き出したファイル（.json）を選ぶと、この端末に読み込めます。</p>
+  <details class="card"><summary>別のスマホ・パソコンで続きを書きたいとき</summary>
+    <p class="small">前の端末で、④ まとめの「引き継ぎ用データ」を出しておきます。その文章を下に貼り付けるか、保存したファイルを選ぶと、この端末で続きが書けます。</p>
     <textarea id="imptxt" rows="3" placeholder="コピーした引き継ぎデータをここに貼り付け"></textarea>
     <button type="button" class="btn block" data-act="import-paste">貼り付けた内容を読み込む</button>
     <p class="small" style="margin-top:12px">ファイルから読み込む場合：</p>
@@ -718,6 +721,7 @@ function writeHtml(u){
    <div class="qprog"><div class="qfill" id="wfill" style="width:${barWidth(n)}"></div></div><div class="progtxt" id="wcnt">${countText(n)}</div>
    <details style="margin:10px 0"><summary>思いつかないとき</summary>${HINTS.map(h=>`<div class="hint"><b>${esc(h[0])}</b>${esc(h[1])}</div>`).join('')}</details>
    ${u.items.map((x,i)=>`<div class="wrow"><span class="num">${i+1}</span><input type="text" data-t="${i}" maxlength="80" enterkeyhint="next" aria-label="${i+1}個目のしたいこと" placeholder="${ex[i]||''}" value="${esc(x.t)}"><select data-c="${i}" aria-label="${i+1}個目の分類"><option value="">分類（任意）</option>${CATS.map(c=>`<option value="${c[0]}" ${x.c===c[0]?'selected':''}>${esc(c[1])}</option>`).join('')}</select></div>`).join('')}
+   <button type="button" class="btn block" data-act="paste-list">メモから、まとめて貼り付ける</button>
    ${u.items.length<LIMIT?`<button type="button" class="btn block" data-act="add-rows">＋ 欄を${Math.min(ADD,LIMIT-u.items.length)}個増やす</button>`:`<p class="note">欄は${LIMIT}個までです。</p>`}
    </section>
    <button class="btn primary block" data-act="go" data-v="rate">次へ：大切さと時期を選ぶ →</button>
@@ -731,7 +735,9 @@ function rateHtml(u){
   const f=filled(u);
   return page(u,`<section class="card"><h2 class="h2">② 大切さと時期を選ぶ</h2>
    <p class="small">1つにつき2回押すだけです。迷ったら、直感で大丈夫です。この2つをもとに、次の画面で順番に並びます。</p>
-   <div class="progtxt" id="ucnt">${unratedText(unrated(u))}</div></section>
+   <div class="progtxt" id="ucnt">${unratedText(unrated(u))}</div>
+   <button type="button" class="btn block" data-act="fill-mid">選んでいない所を「まあまあ・5年以内」でそろえる</button>
+   <p class="note">ほとんどが同じなら、先にこれを押して、違うものだけ直すと早く終わります。</p></section>
    ${f.map(i=>{const x=u.items[i];return `<section class="card ritem"><div class="rhead"><span class="num">${i+1}</span><b>${esc(x.t)}</b></div>
      <span class="lbl">自分にとっての大切さ</span>${pickHtml(i,'imp',IMP,x.imp)}
      <span class="lbl">いつまでにしたい</span>${pickHtml(i,'w',WHEN,x.w)}</section>`;}).join('')}
@@ -741,6 +747,7 @@ function rankHtml(u){
   const o=orderOf(u), n=o.length;
   return page(u,`<section class="card"><h2 class="h2">③ 順位を決める</h2>
    <p class="small">大切さが高い順、同じなら時期が近い順に並んでいます。<b>違うと感じたら、自分の手で入れ替えてください。</b>番号を選ぶと、その順位へ一気に動かせます。</p>
+   <p class="note">同じ大切さ・同じ時期のものは、書いた順に並びます。全部の順位を決める必要はありません。上位10個（「ここまでがトップ10」の線まで）が決まれば十分です。</p>
    ${unrated(u)?`<p class="small">${unratedText(unrated(u))}（選んでいないものは、下のほうに並びます）</p>`:''}
    ${o.map((s,r)=>{const x=u.items[s];return (r===TOPN?'<div class="cut">ここまでがトップ10</div>':'')+`<div class="krow ${r<PLANN?'hi':''}"><span class="num">${r+1}</span><div><b>${esc(x.t)}</b><small>${esc(tags(x))}</small></div>
      <div class="kctl"><button type="button" data-act="up" data-i="${s}" aria-label="1つ上へ" ${r===0?'disabled':''}>↑</button><button type="button" data-act="down" data-i="${s}" aria-label="1つ下へ" ${r===n-1?'disabled':''}>↓</button>
@@ -770,11 +777,13 @@ function resultBody(u,editable){
      <h1 class="onetext">${esc(first.t)}</h1>
      <div class="stage">${charaSvg(heroChara(first),'1位の分類にちなんだキャラクター')}</div>
      <p class="herometa">書いた数 ${countShort(o.length)}　今の順番です。いつ変わってもかまいません。</p>
+     <p class="herometa">キャラクターは、1位の分類にちなんだ飾りです。診断の結果ではありません。</p>${o.length<MIN?`<p class="herometa">課題の目安の${MIN}個まで、あと${MIN-o.length}個です。① に戻って足せます。</p>`:''}
    </div></section>
    <section class="card"><h2 class="h2">上位3つの計画</h2>${editable?'<p class="small">書ける所だけで大丈夫です。最初の一歩は、今週できるくらい小さくすると始めやすくなります。</p>':''}
    ${o.slice(0,PLANN).map((s,r)=>{const x=u.items[s];return `<div class="plan"><div class="rhead"><span class="num">${r+1}</span><b>${esc(x.t)}</b></div><p class="small">${esc(tags(x))}</p>
      ${field(s,'why','なぜ、したい？','それがかなうと、何がうれしい？',2)}${field(s,'step','最初の一歩','例：行き方と費用を調べる',2)}${field(s,'due','その一歩は、いつまでに？','例：今週の日曜まで',1)}</div>`;}).join('')}
    </section>
+   ${editable?`<section class="card noprint"><h2 class="h2">やらなくていいこと（任意）</h2><p class="small">「しなくていい」と決めたことも、書いておくと楽になります。この端末にだけ残り、運営には送られません。</p><textarea id="skipbox" rows="3" maxlength="300" data-sk placeholder="例：人に合わせて、行きたくない集まりに行く">${esc(u.skip||'')}</textarea></section>`:''}
    ${o.length>PLANN?`<section class="card"><h2 class="h2">4位から10位</h2>${listHtml(u,o.slice(PLANN,TOPN),PLANN+1)}</section>`:''}
    ${soon.length?`<section class="card"><h2 class="h2">今年から動きたいこと</h2><p class="small">「とても大切」で「1年以内」を選んだものです。</p><ul class="toplist">${soon.map(s=>`<li><span class="num">${o.indexOf(s)+1}</span><div>${esc(u.items[s].t)}</div></li>`).join('')}</ul></section>`:''}
    ${cats.length?`<section class="card"><h2 class="h2">分類ごとの数</h2>${cats.map(x=>`<div class="catbar"><span>${esc(x.c[1])}</span><div><i style="width:${x.n/maxc*100}%;background:${x.c[2]}"></i></div><span>${x.n}</span></div>`).join('')}<p class="note">多い分類にも、少ない分類にも、良い悪いはありません。</p></section>`:''}
@@ -783,7 +792,7 @@ function resultBody(u,editable){
 function resultHtml(u){
   return page(u,`${resultBody(u,true)}
    <div class="card noprint"><h3>データの管理</h3>
-    <div class="row" style="margin-top:.7em"><button class="btn" data-act="export">${NODL?'データをコピー（引き継ぎ用）':'データを書き出す（引き継ぎ用 .json）'}</button><button class="btn danger" data-act="delete">この名前のデータを削除</button></div></div>
+    <div class="row" style="margin-top:.7em"><button class="btn" data-act="export">${NODL?'引き継ぎ用データをコピー':'引き継ぎ用データを保存する（ファイル）'}</button><button class="btn danger" data-act="delete">この名前のデータを削除</button></div></div>
    <div class="actions noprint">
     <button class="btn primary" data-act="dl-img">画像で保存</button>
     ${NODL?'<button class="btn" data-act="dl-txt">テキストでコピー</button>':'<button class="btn" data-act="dl-html">HTMLで保存</button><button class="btn" data-act="dl-txt">テキストで保存</button><button class="btn" data-act="print">印刷・PDF</button>'}
@@ -1028,7 +1037,7 @@ function importData(raw){
       const lv=v=>(v===1||v===2||v===3)?v:0;
       const items=blankItems(Math.max(MIN,Math.min(LIMIT,d.user.items.length))).map((b,i)=>{const s=d.user.items[i]||{};return {t:str(s.t,80),c:catOf(s.c)?s.c:'',imp:lv(s.imp),w:lv(s.w),why:str(s.why,300),step:str(s.step,300),due:str(s.due,300)};});
       const rank=Array.isArray(d.user.rank)?d.user.rank.filter((v,i,a)=>Number.isInteger(v)&&v>=0&&v<items.length&&a.indexOf(v)===i):null;
-      DB.users[k]={name:name,items:items,rank:rank,created:Date.now(),updated:Date.now()};
+      DB.users[k]={name:name,items:items,rank:rank,skip:typeof d.user.skip==='string'?d.user.skip.slice(0,300):'',created:Date.now(),updated:Date.now()};
       if(typeof d.user.uid==='string'&&UID_RE.test(d.user.uid))DB.users[k].uid=d.user.uid;
       saveDB();toast('「'+name+'」さんのデータを読み込みました。名前を入れて始めてください');
       const nm=document.getElementById('nm');if(nm)nm.value=name;
@@ -1049,6 +1058,7 @@ $app.addEventListener('input',e=>{
     const n=filled(u).length;
     document.getElementById('wcnt').textContent=countText(n);
     document.getElementById('wfill').style.width=barWidth(n);
+  }else if(t.hasAttribute('data-sk')){u.skip=t.value.slice(0,300);u.updated=Date.now();saveDB();
   }else if(t.dataset.p){u.items[+t.dataset.i][t.dataset.p]=t.value;touch();}
 });
 /* Enterで次の欄へ（日本語の変換を確定するEnterは除く） */
@@ -1075,6 +1085,25 @@ $app.addEventListener('click',e=>{
   if(act==='import-paste'){importData((document.getElementById('imptxt')||{}).value||'');return;}
   if(!u)return;
   if(act==='go')go(b.dataset.v);
+  else if(act==='paste-list'){
+    dialog({title:'メモから貼り付ける',message:'1行に1つずつ、したいことを貼り付けてください。「・」「1.」などの記号は、自動で取ります。空いている欄から順に入ります。',input:true,buttons:[{label:'やめる',value:false},{label:'入れる',value:true,cls:'primary'}]}).then(r=>{
+      if(!r||!r.text)return;
+      const lines=r.text.split(/\r?\n/).map(z=>z.replace(/^\s*(?:[・･●○■□▪\-\*•]|\d+[.)．、）])\s*/,'').trim().slice(0,80)).filter(Boolean);
+      if(!lines.length)return;
+      let n=0;
+      for(const t of lines){
+        let i=u.items.findIndex(x=>!has(x));
+        if(i<0){if(u.items.length>=LIMIT)break;u.items.push(blankItem());i=u.items.length-1;}
+        u.items[i].t=t;n++;
+      }
+      touch();render(true);toast(n+'個、入れました'+(n<lines.length?'（欄は'+LIMIT+'個までです）':''));
+    });
+  }
+  else if(act==='fill-mid'){
+    let n=0;
+    filled(u).forEach(i=>{const x=u.items[i];if(!x.imp){x.imp=2;n++;}if(!x.w){x.w=2;n++;}});
+    touch();render(true);toast(n?'選んでいない所を「まあまあ・5年以内」にしました。違う所だけ直してください':'すべて選んであります');
+  }
   else if(act==='add-rows'){
     const from=u.items.length;
     while(u.items.length<Math.min(LIMIT,from+ADD))u.items.push(blankItem());
