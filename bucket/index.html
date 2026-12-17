@@ -207,9 +207,6 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--brand2);outlin
 .wrow{display:grid;grid-template-columns:32px minmax(0,1fr) 150px;gap:8px;align-items:center;margin:10px 0}
 select{font:inherit;font-size:.85rem;font-weight:700;padding:11px 6px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);max-width:100%}
 .hint{font-size:.85rem;margin:8px 0}
-.nosend{grid-column:2;display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:500;margin:0;color:var(--mute)}
-.nosend input{width:18px;height:18px}
-@media (min-width:561px){.nosend{grid-column:2 / 4}}
 .pastebox{width:100%}
 .hint b{color:var(--brand);display:block}
 .rhead{display:flex;gap:10px;align-items:flex-start}
@@ -576,7 +573,7 @@ const keyOf=n=>normName(n).toLowerCase();
 const user=()=>curKey&&DB.users[curKey]||null;
 
 /* ================= 順位の計算 ================= */
-const blankItem=()=>({t:'',c:'',imp:0,w:0,why:'',step:'',due:'',n:false});
+const blankItem=()=>({t:'',c:'',imp:0,w:0,why:'',step:'',due:''});
 const blankItems=n=>Array.from({length:n||MIN},blankItem);
 const countShort=n=>n<MIN?n+' / '+MIN+' 個':n+' 個';
 const has=x=>!!x.t.trim();
@@ -679,11 +676,9 @@ function loginHtml(){
       <li>書いた「したいこと」と、分類・大切さ・時期・順位</li>
       <li>上位3つの「理由」「最初の一歩」「いつまでに」</li>
     </ul>
-    <p class="small">項目ごとに「運営に送らない」を選べます。選んだ項目は、送られません。</p>
     <p class="small">管理者に知られたくないことは、書かないでください。結果ページの「この名前のデータを削除」を押すと、送った記録も消えます。この端末にも、同じ内容が保存されます。</p>
     </div>
     <label class="consent" for="agree"><input type="checkbox" id="agree"><span>上の「管理者に送られる内容」を確認しました。（はじめて使うときだけ、チェックを入れてください）</span></label>`:''}
-    <p class="note">このシートは「死ぬまでに」という言葉を使いますが、人生を重く考えなくて大丈夫です。答えたくないことは書かなくてよく、しんどいときは、いつでもやめて運営メンバーに声をかけてください。</p>
     <button class="btn primary block" type="submit">はじめる ／ つづきから</button>
     <p class="note">前に使った名前を入れると、その続きから開きます。</p>
   </form>
@@ -723,11 +718,9 @@ function writeHtml(u){
   const ex=['例：オーロラをこの目で見る','例：両親と旅行に行く','例：自分の本を1冊つくる'];
   return page(u,`<section class="card"><h2 class="h2">① 死ぬまでにしたいことを書く</h2>
    <p class="small">大きいことも小さいことも、そのまま書いてください。できるかどうかは、今は考えなくて大丈夫です。分類は選ばなくてもかまいません。</p>
-   ${COLLECT?'<p class="note">運営に知られたくない項目は、右の「運営に送らない」にチェックしてください。チェックした項目は、送信にも、運営の一覧にも入りません（自分の画面には残ります）。</p>':''}
-   <p class="note">答えたくないことや、つらいことは、書かなくて大丈夫です。しんどいときは手を止めて、運営メンバーに声をかけてください。</p>
    <div class="qprog"><div class="qfill" id="wfill" style="width:${barWidth(n)}"></div></div><div class="progtxt" id="wcnt">${countText(n)}</div>
    <details style="margin:10px 0"><summary>思いつかないとき</summary>${HINTS.map(h=>`<div class="hint"><b>${esc(h[0])}</b>${esc(h[1])}</div>`).join('')}</details>
-   ${u.items.map((x,i)=>`<div class="wrow"><span class="num">${i+1}</span><input type="text" data-t="${i}" maxlength="80" enterkeyhint="next" aria-label="${i+1}個目のしたいこと" placeholder="${ex[i]||''}" value="${esc(x.t)}"><select data-c="${i}" aria-label="${i+1}個目の分類"><option value="">分類（任意）</option>${CATS.map(c=>`<option value="${c[0]}" ${x.c===c[0]?'selected':''}>${esc(c[1])}</option>`).join('')}</select>${COLLECT?`<label class="nosend"><input type="checkbox" data-n="${i}" ${x.n?'checked':''}>運営に送らない</label>`:''}</div>`).join('')}
+   ${u.items.map((x,i)=>`<div class="wrow"><span class="num">${i+1}</span><input type="text" data-t="${i}" maxlength="80" enterkeyhint="next" aria-label="${i+1}個目のしたいこと" placeholder="${ex[i]||''}" value="${esc(x.t)}"><select data-c="${i}" aria-label="${i+1}個目の分類"><option value="">分類（任意）</option>${CATS.map(c=>`<option value="${c[0]}" ${x.c===c[0]?'selected':''}>${esc(c[1])}</option>`).join('')}</select></div>`).join('')}
    <button type="button" class="btn block" data-act="paste-list">メモから、まとめて貼り付ける</button>
    ${u.items.length<LIMIT?`<button type="button" class="btn block" data-act="add-rows">＋ 欄を${Math.min(ADD,LIMIT-u.items.length)}個増やす</button>`:`<p class="note">欄は${LIMIT}個までです。</p>`}
    </section>
@@ -742,7 +735,9 @@ function rateHtml(u){
   const f=filled(u);
   return page(u,`<section class="card"><h2 class="h2">② 大切さと時期を選ぶ</h2>
    <p class="small">1つにつき2回押すだけです。迷ったら、直感で大丈夫です。この2つをもとに、次の画面で順番に並びます。</p>
-   <div class="progtxt" id="ucnt">${unratedText(unrated(u))}</div></section>
+   <div class="progtxt" id="ucnt">${unratedText(unrated(u))}</div>
+   <button type="button" class="btn block" data-act="fill-mid">選んでいない所を「まあまあ・5年以内」でそろえる</button>
+   <p class="note">ほとんどが同じなら、先にこれを押して、違うものだけ直すと早く終わります。</p></section>
    ${f.map(i=>{const x=u.items[i];return `<section class="card ritem"><div class="rhead"><span class="num">${i+1}</span><b>${esc(x.t)}</b></div>
      <span class="lbl">自分にとっての大切さ</span>${pickHtml(i,'imp',IMP,x.imp)}
      <span class="lbl">いつまでにしたい</span>${pickHtml(i,'w',WHEN,x.w)}</section>`;}).join('')}
@@ -782,11 +777,13 @@ function resultBody(u,editable){
      <h1 class="onetext">${esc(first.t)}</h1>
      <div class="stage">${charaSvg(heroChara(first),'1位の分類にちなんだキャラクター')}</div>
      <p class="herometa">書いた数 ${countShort(o.length)}　今の順番です。いつ変わってもかまいません。</p>
+     <p class="herometa">キャラクターは、1位の分類にちなんだ飾りです。診断の結果ではありません。</p>${o.length<MIN?`<p class="herometa">課題の目安の${MIN}個まで、あと${MIN-o.length}個です。① に戻って足せます。</p>`:''}
    </div></section>
    <section class="card"><h2 class="h2">上位3つの計画</h2>${editable?'<p class="small">書ける所だけで大丈夫です。最初の一歩は、今週できるくらい小さくすると始めやすくなります。</p>':''}
    ${o.slice(0,PLANN).map((s,r)=>{const x=u.items[s];return `<div class="plan"><div class="rhead"><span class="num">${r+1}</span><b>${esc(x.t)}</b></div><p class="small">${esc(tags(x))}</p>
      ${field(s,'why','なぜ、したい？','それがかなうと、何がうれしい？',2)}${field(s,'step','最初の一歩','例：行き方と費用を調べる',2)}${field(s,'due','その一歩は、いつまでに？','例：今週の日曜まで',1)}</div>`;}).join('')}
    </section>
+   ${editable?`<section class="card noprint"><h2 class="h2">やらなくていいこと（任意）</h2><p class="small">「しなくていい」と決めたことも、書いておくと楽になります。この端末にだけ残り、運営には送られません。</p><textarea id="skipbox" rows="3" maxlength="300" data-sk placeholder="例：人に合わせて、行きたくない集まりに行く">${esc(u.skip||'')}</textarea></section>`:''}
    ${o.length>PLANN?`<section class="card"><h2 class="h2">4位から10位</h2>${listHtml(u,o.slice(PLANN,TOPN),PLANN+1)}</section>`:''}
    ${soon.length?`<section class="card"><h2 class="h2">今年から動きたいこと</h2><p class="small">「とても大切」で「1年以内」を選んだものです。</p><ul class="toplist">${soon.map(s=>`<li><span class="num">${o.indexOf(s)+1}</span><div>${esc(u.items[s].t)}</div></li>`).join('')}</ul></section>`:''}
    ${cats.length?`<section class="card"><h2 class="h2">分類ごとの数</h2>${cats.map(x=>`<div class="catbar"><span>${esc(x.c[1])}</span><div><i style="width:${x.n/maxc*100}%;background:${x.c[2]}"></i></div><span>${x.n}</span></div>`).join('')}<p class="note">多い分類にも、少ない分類にも、良い悪いはありません。</p></section>`:''}
@@ -795,7 +792,6 @@ function resultBody(u,editable){
 function resultHtml(u){
   return page(u,`${resultBody(u,true)}
    <div class="card noprint"><h3>データの管理</h3>
-    ${sharing(u)?'<p class="small">運営に送られている内容は、下のボタンで確認できます。</p><div class="row"><button class="btn" data-act="preview-send">運営に送る内容を確認する</button></div>':''}
     <div class="row" style="margin-top:.7em"><button class="btn" data-act="export">${NODL?'引き継ぎ用データをコピー':'引き継ぎ用データを保存する（ファイル）'}</button><button class="btn danger" data-act="delete">この名前のデータを削除</button></div></div>
    <div class="actions noprint">
     <button class="btn primary" data-act="dl-img">画像で保存</button>
@@ -965,13 +961,9 @@ function paintSync(){
   if(!el||!sharing(u))return;
   const i=syncInfo(u);el.className='sync '+i[0];el.textContent=i[1];
 }
-function sendPreview(u){
-  const p=payloadOf(u), hid=filled(u).length-p.items.length;
-  return '名前：'+p.name+'\n送る数：'+p.items.length+'個'+(hid?'（「送らない」が'+hid+'個）':'')+'\n\n'+p.items.map(x=>x.rank+'位　'+x.text+(([x.cat,x.imp,x.when].filter(Boolean).join('・'))?'　［'+[x.cat,x.imp,x.when].filter(Boolean).join('・')+'］':'')+(x.why||x.step||x.due?'\n　理由：'+x.why+'\n　最初の一歩：'+x.step+'\n　いつまでに：'+x.due:'')).join('\n');
-}
 function payloadOf(u){
   return {app:'mysina-bucket-submit',action:'save',id:ensureUid(u),name:u.name,
-    items:orderOf(u).filter(s=>!u.items[s].n).map((s,r)=>{const x=u.items[s],top=r<PLANN;return {rank:r+1,text:x.t.trim(),cat:catName(x.c),imp:label(IMP,x.imp),when:label(WHEN,x.w),why:top?x.why.trim():'',step:top?x.step.trim():'',due:top?x.due.trim():''};}),
+    items:orderOf(u).map((s,r)=>{const x=u.items[s],top=r<PLANN;return {rank:r+1,text:x.t.trim(),cat:catName(x.c),imp:label(IMP,x.imp),when:label(WHEN,x.w),why:top?x.why.trim():'',step:top?x.step.trim():'',due:top?x.due.trim():''};}),
     sentAt:new Date().toISOString()};
 }
 async function postJSON(obj){
@@ -1043,9 +1035,9 @@ function importData(raw){
     const run=()=>{
       const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
       const lv=v=>(v===1||v===2||v===3)?v:0;
-      const items=blankItems(Math.max(MIN,Math.min(LIMIT,d.user.items.length))).map((b,i)=>{const s=d.user.items[i]||{};return {t:str(s.t,80),c:catOf(s.c)?s.c:'',imp:lv(s.imp),w:lv(s.w),why:str(s.why,300),step:str(s.step,300),due:str(s.due,300),n:s.n===true};});
+      const items=blankItems(Math.max(MIN,Math.min(LIMIT,d.user.items.length))).map((b,i)=>{const s=d.user.items[i]||{};return {t:str(s.t,80),c:catOf(s.c)?s.c:'',imp:lv(s.imp),w:lv(s.w),why:str(s.why,300),step:str(s.step,300),due:str(s.due,300)};});
       const rank=Array.isArray(d.user.rank)?d.user.rank.filter((v,i,a)=>Number.isInteger(v)&&v>=0&&v<items.length&&a.indexOf(v)===i):null;
-      DB.users[k]={name:name,items:items,rank:rank,created:Date.now(),updated:Date.now()};
+      DB.users[k]={name:name,items:items,rank:rank,skip:typeof d.user.skip==='string'?d.user.skip.slice(0,300):'',created:Date.now(),updated:Date.now()};
       if(typeof d.user.uid==='string'&&UID_RE.test(d.user.uid))DB.users[k].uid=d.user.uid;
       saveDB();toast('「'+name+'」さんのデータを読み込みました。名前を入れて始めてください');
       const nm=document.getElementById('nm');if(nm)nm.value=name;
@@ -1066,6 +1058,7 @@ $app.addEventListener('input',e=>{
     const n=filled(u).length;
     document.getElementById('wcnt').textContent=countText(n);
     document.getElementById('wfill').style.width=barWidth(n);
+  }else if(t.hasAttribute('data-sk')){u.skip=t.value.slice(0,300);u.updated=Date.now();saveDB();
   }else if(t.dataset.p){u.items[+t.dataset.i][t.dataset.p]=t.value;touch();}
 });
 /* Enterで次の欄へ（日本語の変換を確定するEnterは除く） */
@@ -1079,7 +1072,6 @@ $app.addEventListener('keydown',e=>{
 $app.addEventListener('change',e=>{
   const t=e.target,u=user();
   if(t.dataset.c!=null&&u){u.items[+t.dataset.c].c=t.value;touch();}
-  else if(t.dataset.n!=null&&u){u.items[+t.dataset.n].n=t.checked;touch();toast(t.checked?'この項目は運営に送りません':'この項目も運営に送ります');}
   else if(t.dataset.move!=null&&u){moveTo(u,+t.dataset.move,+t.value);touch();render(true);}
   else if(t.hasAttribute('data-import')&&t.files&&t.files[0]){
     const r=new FileReader();
@@ -1093,7 +1085,6 @@ $app.addEventListener('click',e=>{
   if(act==='import-paste'){importData((document.getElementById('imptxt')||{}).value||'');return;}
   if(!u)return;
   if(act==='go')go(b.dataset.v);
-  else if(act==='preview-send'){showText('運営に送る内容','今、運営に送られている（または送る予定の）内容です。',sendPreview(u));}
   else if(act==='paste-list'){
     dialog({title:'メモから貼り付ける',message:'1行に1つずつ、したいことを貼り付けてください。「・」「1.」などの記号は、自動で取ります。空いている欄から順に入ります。',input:true,buttons:[{label:'やめる',value:false},{label:'入れる',value:true,cls:'primary'}]}).then(r=>{
       if(!r||!r.text)return;
@@ -1107,6 +1098,11 @@ $app.addEventListener('click',e=>{
       }
       touch();render(true);toast(n+'個、入れました'+(n<lines.length?'（欄は'+LIMIT+'個までです）':''));
     });
+  }
+  else if(act==='fill-mid'){
+    let n=0;
+    filled(u).forEach(i=>{const x=u.items[i];if(!x.imp){x.imp=2;n++;}if(!x.w){x.w=2;n++;}});
+    touch();render(true);toast(n?'選んでいない所を「まあまあ・5年以内」にしました。違う所だけ直してください':'すべて選んであります');
   }
   else if(act==='add-rows'){
     const from=u.items.length;
