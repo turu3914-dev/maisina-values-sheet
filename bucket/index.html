@@ -207,6 +207,10 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--brand2);outlin
 .wrow{display:grid;grid-template-columns:32px minmax(0,1fr) 150px;gap:8px;align-items:center;margin:10px 0}
 select{font:inherit;font-size:.85rem;font-weight:700;padding:11px 6px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);max-width:100%}
 .hint{font-size:.85rem;margin:8px 0}
+.nosend{grid-column:2;display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:500;margin:0;color:var(--mute)}
+.nosend input{width:18px;height:18px}
+@media (min-width:561px){.nosend{grid-column:2 / 4}}
+.pastebox{width:100%}
 .hint b{color:var(--brand);display:block}
 .rhead{display:flex;gap:10px;align-items:flex-start}
 .rhead b{font-size:1.02rem;line-height:1.7;overflow-wrap:anywhere}
@@ -273,7 +277,8 @@ const HINTS=[
  ['人・つながり','会いたい人、ありがとうを伝えたい人は？　誰と何をしたい？'],
  ['健康・からだ','何歳になっても続けたいことは？　そのために体をどうしたい？'],
  ['暮らし・楽しみ','毎日の中で増やしたい時間は？　好きなものを思いきり楽しむなら？'],
- ['作る・残す・役立つ','自分がいなくなっても残ってほしいものは？　誰の役に立ちたい？']
+ ['作る・残す・役立つ','自分がいなくなっても残ってほしいものは？　誰の役に立ちたい？'],
+ ['どの分類でも','最近ワクワクしたことは？　うらやましいと思った人は、何をしていた？　1日だけ何でもできるなら？']
 ];
 
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -571,7 +576,7 @@ const keyOf=n=>normName(n).toLowerCase();
 const user=()=>curKey&&DB.users[curKey]||null;
 
 /* ================= 順位の計算 ================= */
-const blankItem=()=>({t:'',c:'',imp:0,w:0,why:'',step:'',due:''});
+const blankItem=()=>({t:'',c:'',imp:0,w:0,why:'',step:'',due:'',n:false});
 const blankItems=n=>Array.from({length:n||MIN},blankItem);
 const countShort=n=>n<MIN?n+' / '+MIN+' 個':n+' 個';
 const has=x=>!!x.t.trim();
@@ -629,7 +634,7 @@ function dialog(o){
     const btns=o.buttons||[{label:'OK',value:true,cls:'primary'}];
     w.innerHTML='<div class="modalbox" role="dialog" aria-modal="true"><h3>'+esc(o.title||'')+'</h3>'+
       (o.message?'<p>'+esc(o.message).replace(/\n/g,'<br>')+'</p>':'')+
-      (o.text!=null?'<textarea readonly rows="10"></textarea>':'')+(o.img?'<div class="imgwrap"></div>':'')+
+      (o.text!=null?'<textarea readonly rows="10"></textarea>':'')+(o.input?'<textarea class="pastebox" rows="10" placeholder="例：\n・オーロラを見る\n・両親と旅行に行く"></textarea>':'')+(o.img?'<div class="imgwrap"></div>':'')+
       '<div class="row">'+btns.map((b,i)=>'<button type="button" class="btn '+(b.cls||'')+'" data-i="'+i+'">'+esc(b.label)+'</button>').join('')+'</div></div>';
     document.body.appendChild(w);
     const ta=w.querySelector('textarea'); if(ta)ta.value=o.text;
@@ -638,7 +643,8 @@ function dialog(o){
       const bt=e.target.closest('button[data-i]');if(!bt)return;
       const b=btns[+bt.dataset.i];
       if(b.copy){copyFrom(ta,o.text).then(ok=>toast(ok?'コピーしました':'コピーできませんでした。枠を長押しして「コピー」を選んでください'));return;}
-      w.remove();res(b.value);
+      const pb=w.querySelector('.pastebox');
+      w.remove();res(o.input&&b.value?{text:pb?pb.value:''}:b.value);
     });
   });
 }
@@ -673,9 +679,11 @@ function loginHtml(){
       <li>書いた「したいこと」と、分類・大切さ・時期・順位</li>
       <li>上位3つの「理由」「最初の一歩」「いつまでに」</li>
     </ul>
+    <p class="small">項目ごとに「運営に送らない」を選べます。選んだ項目は、送られません。</p>
     <p class="small">管理者に知られたくないことは、書かないでください。結果ページの「この名前のデータを削除」を押すと、送った記録も消えます。この端末にも、同じ内容が保存されます。</p>
     </div>
     <label class="consent" for="agree"><input type="checkbox" id="agree"><span>上の「管理者に送られる内容」を確認しました。（はじめて使うときだけ、チェックを入れてください）</span></label>`:''}
+    <p class="note">このシートは「死ぬまでに」という言葉を使いますが、人生を重く考えなくて大丈夫です。答えたくないことは書かなくてよく、しんどいときは、いつでもやめて運営メンバーに声をかけてください。</p>
     <button class="btn primary block" type="submit">はじめる ／ つづきから</button>
     <p class="note">前に使った名前を入れると、その続きから開きます。</p>
   </form>
@@ -688,8 +696,8 @@ function loginHtml(){
     <h3>保存について</h3>
     <p class="small">入力した内容は、<b>この端末のこのブラウザの中にだけ</b>保存されます。サーバーには送られず、他の人や運営には見えません。別の端末では見られないので、${NODL?'画像や文章にして':'ダウンロードして'}残しておくと安心です。共有の端末では、終わったらログアウトしてください。</p>
   </div>`}
-  <details class="card"><summary>別の端末・ブラウザから引き継ぐ</summary>
-    <p class="small">前の端末で書き出した文章を下に貼り付けるか、書き出したファイル（.json）を選ぶと、この端末に読み込めます。</p>
+  <details class="card"><summary>別のスマホ・パソコンで続きを書きたいとき</summary>
+    <p class="small">前の端末で、④ まとめの「引き継ぎ用データ」を出しておきます。その文章を下に貼り付けるか、保存したファイルを選ぶと、この端末で続きが書けます。</p>
     <textarea id="imptxt" rows="3" placeholder="コピーした引き継ぎデータをここに貼り付け"></textarea>
     <button type="button" class="btn block" data-act="import-paste">貼り付けた内容を読み込む</button>
     <p class="small" style="margin-top:12px">ファイルから読み込む場合：</p>
@@ -715,9 +723,12 @@ function writeHtml(u){
   const ex=['例：オーロラをこの目で見る','例：両親と旅行に行く','例：自分の本を1冊つくる'];
   return page(u,`<section class="card"><h2 class="h2">① 死ぬまでにしたいことを書く</h2>
    <p class="small">大きいことも小さいことも、そのまま書いてください。できるかどうかは、今は考えなくて大丈夫です。分類は選ばなくてもかまいません。</p>
+   ${COLLECT?'<p class="note">運営に知られたくない項目は、右の「運営に送らない」にチェックしてください。チェックした項目は、送信にも、運営の一覧にも入りません（自分の画面には残ります）。</p>':''}
+   <p class="note">答えたくないことや、つらいことは、書かなくて大丈夫です。しんどいときは手を止めて、運営メンバーに声をかけてください。</p>
    <div class="qprog"><div class="qfill" id="wfill" style="width:${barWidth(n)}"></div></div><div class="progtxt" id="wcnt">${countText(n)}</div>
    <details style="margin:10px 0"><summary>思いつかないとき</summary>${HINTS.map(h=>`<div class="hint"><b>${esc(h[0])}</b>${esc(h[1])}</div>`).join('')}</details>
-   ${u.items.map((x,i)=>`<div class="wrow"><span class="num">${i+1}</span><input type="text" data-t="${i}" maxlength="80" enterkeyhint="next" aria-label="${i+1}個目のしたいこと" placeholder="${ex[i]||''}" value="${esc(x.t)}"><select data-c="${i}" aria-label="${i+1}個目の分類"><option value="">分類（任意）</option>${CATS.map(c=>`<option value="${c[0]}" ${x.c===c[0]?'selected':''}>${esc(c[1])}</option>`).join('')}</select></div>`).join('')}
+   ${u.items.map((x,i)=>`<div class="wrow"><span class="num">${i+1}</span><input type="text" data-t="${i}" maxlength="80" enterkeyhint="next" aria-label="${i+1}個目のしたいこと" placeholder="${ex[i]||''}" value="${esc(x.t)}"><select data-c="${i}" aria-label="${i+1}個目の分類"><option value="">分類（任意）</option>${CATS.map(c=>`<option value="${c[0]}" ${x.c===c[0]?'selected':''}>${esc(c[1])}</option>`).join('')}</select>${COLLECT?`<label class="nosend"><input type="checkbox" data-n="${i}" ${x.n?'checked':''}>運営に送らない</label>`:''}</div>`).join('')}
+   <button type="button" class="btn block" data-act="paste-list">メモから、まとめて貼り付ける</button>
    ${u.items.length<LIMIT?`<button type="button" class="btn block" data-act="add-rows">＋ 欄を${Math.min(ADD,LIMIT-u.items.length)}個増やす</button>`:`<p class="note">欄は${LIMIT}個までです。</p>`}
    </section>
    <button class="btn primary block" data-act="go" data-v="rate">次へ：大切さと時期を選ぶ →</button>
@@ -741,6 +752,7 @@ function rankHtml(u){
   const o=orderOf(u), n=o.length;
   return page(u,`<section class="card"><h2 class="h2">③ 順位を決める</h2>
    <p class="small">大切さが高い順、同じなら時期が近い順に並んでいます。<b>違うと感じたら、自分の手で入れ替えてください。</b>番号を選ぶと、その順位へ一気に動かせます。</p>
+   <p class="note">同じ大切さ・同じ時期のものは、書いた順に並びます。全部の順位を決める必要はありません。上位10個（「ここまでがトップ10」の線まで）が決まれば十分です。</p>
    ${unrated(u)?`<p class="small">${unratedText(unrated(u))}（選んでいないものは、下のほうに並びます）</p>`:''}
    ${o.map((s,r)=>{const x=u.items[s];return (r===TOPN?'<div class="cut">ここまでがトップ10</div>':'')+`<div class="krow ${r<PLANN?'hi':''}"><span class="num">${r+1}</span><div><b>${esc(x.t)}</b><small>${esc(tags(x))}</small></div>
      <div class="kctl"><button type="button" data-act="up" data-i="${s}" aria-label="1つ上へ" ${r===0?'disabled':''}>↑</button><button type="button" data-act="down" data-i="${s}" aria-label="1つ下へ" ${r===n-1?'disabled':''}>↓</button>
@@ -783,7 +795,8 @@ function resultBody(u,editable){
 function resultHtml(u){
   return page(u,`${resultBody(u,true)}
    <div class="card noprint"><h3>データの管理</h3>
-    <div class="row" style="margin-top:.7em"><button class="btn" data-act="export">${NODL?'データをコピー（引き継ぎ用）':'データを書き出す（引き継ぎ用 .json）'}</button><button class="btn danger" data-act="delete">この名前のデータを削除</button></div></div>
+    ${sharing(u)?'<p class="small">運営に送られている内容は、下のボタンで確認できます。</p><div class="row"><button class="btn" data-act="preview-send">運営に送る内容を確認する</button></div>':''}
+    <div class="row" style="margin-top:.7em"><button class="btn" data-act="export">${NODL?'引き継ぎ用データをコピー':'引き継ぎ用データを保存する（ファイル）'}</button><button class="btn danger" data-act="delete">この名前のデータを削除</button></div></div>
    <div class="actions noprint">
     <button class="btn primary" data-act="dl-img">画像で保存</button>
     ${NODL?'<button class="btn" data-act="dl-txt">テキストでコピー</button>':'<button class="btn" data-act="dl-html">HTMLで保存</button><button class="btn" data-act="dl-txt">テキストで保存</button><button class="btn" data-act="print">印刷・PDF</button>'}
@@ -952,9 +965,13 @@ function paintSync(){
   if(!el||!sharing(u))return;
   const i=syncInfo(u);el.className='sync '+i[0];el.textContent=i[1];
 }
+function sendPreview(u){
+  const p=payloadOf(u), hid=filled(u).length-p.items.length;
+  return '名前：'+p.name+'\n送る数：'+p.items.length+'個'+(hid?'（「送らない」が'+hid+'個）':'')+'\n\n'+p.items.map(x=>x.rank+'位　'+x.text+(([x.cat,x.imp,x.when].filter(Boolean).join('・'))?'　［'+[x.cat,x.imp,x.when].filter(Boolean).join('・')+'］':'')+(x.why||x.step||x.due?'\n　理由：'+x.why+'\n　最初の一歩：'+x.step+'\n　いつまでに：'+x.due:'')).join('\n');
+}
 function payloadOf(u){
   return {app:'mysina-bucket-submit',action:'save',id:ensureUid(u),name:u.name,
-    items:orderOf(u).map((s,r)=>{const x=u.items[s],top=r<PLANN;return {rank:r+1,text:x.t.trim(),cat:catName(x.c),imp:label(IMP,x.imp),when:label(WHEN,x.w),why:top?x.why.trim():'',step:top?x.step.trim():'',due:top?x.due.trim():''};}),
+    items:orderOf(u).filter(s=>!u.items[s].n).map((s,r)=>{const x=u.items[s],top=r<PLANN;return {rank:r+1,text:x.t.trim(),cat:catName(x.c),imp:label(IMP,x.imp),when:label(WHEN,x.w),why:top?x.why.trim():'',step:top?x.step.trim():'',due:top?x.due.trim():''};}),
     sentAt:new Date().toISOString()};
 }
 async function postJSON(obj){
@@ -1026,7 +1043,7 @@ function importData(raw){
     const run=()=>{
       const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
       const lv=v=>(v===1||v===2||v===3)?v:0;
-      const items=blankItems(Math.max(MIN,Math.min(LIMIT,d.user.items.length))).map((b,i)=>{const s=d.user.items[i]||{};return {t:str(s.t,80),c:catOf(s.c)?s.c:'',imp:lv(s.imp),w:lv(s.w),why:str(s.why,300),step:str(s.step,300),due:str(s.due,300)};});
+      const items=blankItems(Math.max(MIN,Math.min(LIMIT,d.user.items.length))).map((b,i)=>{const s=d.user.items[i]||{};return {t:str(s.t,80),c:catOf(s.c)?s.c:'',imp:lv(s.imp),w:lv(s.w),why:str(s.why,300),step:str(s.step,300),due:str(s.due,300),n:s.n===true};});
       const rank=Array.isArray(d.user.rank)?d.user.rank.filter((v,i,a)=>Number.isInteger(v)&&v>=0&&v<items.length&&a.indexOf(v)===i):null;
       DB.users[k]={name:name,items:items,rank:rank,created:Date.now(),updated:Date.now()};
       if(typeof d.user.uid==='string'&&UID_RE.test(d.user.uid))DB.users[k].uid=d.user.uid;
@@ -1062,6 +1079,7 @@ $app.addEventListener('keydown',e=>{
 $app.addEventListener('change',e=>{
   const t=e.target,u=user();
   if(t.dataset.c!=null&&u){u.items[+t.dataset.c].c=t.value;touch();}
+  else if(t.dataset.n!=null&&u){u.items[+t.dataset.n].n=t.checked;touch();toast(t.checked?'この項目は運営に送りません':'この項目も運営に送ります');}
   else if(t.dataset.move!=null&&u){moveTo(u,+t.dataset.move,+t.value);touch();render(true);}
   else if(t.hasAttribute('data-import')&&t.files&&t.files[0]){
     const r=new FileReader();
@@ -1075,6 +1093,21 @@ $app.addEventListener('click',e=>{
   if(act==='import-paste'){importData((document.getElementById('imptxt')||{}).value||'');return;}
   if(!u)return;
   if(act==='go')go(b.dataset.v);
+  else if(act==='preview-send'){showText('運営に送る内容','今、運営に送られている（または送る予定の）内容です。',sendPreview(u));}
+  else if(act==='paste-list'){
+    dialog({title:'メモから貼り付ける',message:'1行に1つずつ、したいことを貼り付けてください。「・」「1.」などの記号は、自動で取ります。空いている欄から順に入ります。',input:true,buttons:[{label:'やめる',value:false},{label:'入れる',value:true,cls:'primary'}]}).then(r=>{
+      if(!r||!r.text)return;
+      const lines=r.text.split(/\r?\n/).map(z=>z.replace(/^\s*(?:[・･●○■□▪\-\*•]|\d+[.)．、）])\s*/,'').trim().slice(0,80)).filter(Boolean);
+      if(!lines.length)return;
+      let n=0;
+      for(const t of lines){
+        let i=u.items.findIndex(x=>!has(x));
+        if(i<0){if(u.items.length>=LIMIT)break;u.items.push(blankItem());i=u.items.length-1;}
+        u.items[i].t=t;n++;
+      }
+      touch();render(true);toast(n+'個、入れました'+(n<lines.length?'（欄は'+LIMIT+'個までです）':''));
+    });
+  }
   else if(act==='add-rows'){
     const from=u.items.length;
     while(u.items.length<Math.min(LIMIT,from+ADD))u.items.push(blankItem());
