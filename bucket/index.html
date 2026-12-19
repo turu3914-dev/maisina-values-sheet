@@ -1009,7 +1009,15 @@ function login(name){
   const k=keyOf(nm); let msg;
   if(COLLECT&&!(DB.users[k]&&DB.users[k].share)){
     const ag=document.getElementById('agree');
-    if(!(ag&&ag.checked)){toast('「運営に送られる内容」を読んで、チェックを入れてください');return;}
+    if(!(ag&&ag.checked)){
+      /* この端末にリストがないときは、消えないダイアログで理由を伝える（別の端末・ブラウザで書いた人が「入れない」と迷うため） */
+      if(DB.users[k])toast('「運営に送られる内容」を読んで、チェックを入れてください');
+      else{
+        if(document.activeElement)document.activeElement.blur();
+        dialog({title:'「'+nm+'」さんのリストは、ここにはありません',message:'はじめての方は、「運営に送られる内容」を読んで、チェックを入れてください。\n前に書いた方は、書いたときと同じ端末・ブラウザで開いてください（LINEの中と、Safari・Chromeは別です）。'});
+      }
+      return;
+    }
   }
   if(DB.users[k]){msg='「'+DB.users[k].name+'」さんのデータを開きました';}
   else{DB.users[k]={name:nm,items:blankItems(),rank:null,created:Date.now(),updated:Date.now()};saveDB();msg='「'+nm+'」さんで新しく始めます';}
